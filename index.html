@@ -1,33 +1,33 @@
-
+index.html
+100 %
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenith Automatización — Demo Interactiva Multi-Giro</title>
+  <title>Demo Interactiva Multi-Giro — Zenith Automatización</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --obsidian: #070c17;
+      --obsidian: #060b16;
       --obsidian-2: #0f172a;
       --obsidian-3: #17233a;
       --surface: #ffffff;
-      --bg: #f4f7fb;
+      --bg: #f3f6fb;
       --ink: #0f172a;
       --muted: #475569;
-      --muted-light: #94a3b8;
       --border: #e2e8f0;
       --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: #ecfdf5;
-      --amber: #f59e0b;
-      --sky: #38bdf8;
+      --accent-dark: #059669;
+      --accent-ink: #022c22;
+      --accent-glow: rgba(16, 185, 129, 0.22);
+      --accent-soft: rgba(16, 185, 129, 0.12);
       --radius: 16px;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
-      --shadow-lg: 0 20px 50px rgba(7, 12, 23, 0.25);
+      --shadow-lg: 0 22px 52px rgba(6, 11, 22, 0.30);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,44 +40,42 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ================= ZENITH DEMO CONTROL BAR ================= */
+    /* ================= BARRA DE CONTROL ZENITH ================= */
     .zenith-bar {
-      background: #04070f;
+      background: #03060d;
       color: #e2e8f0;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.35);
+      border-bottom: 1px solid var(--accent-glow);
       position: relative;
-      z-index: 40;
+      z-index: 50;
     }
     .zenith-bar.hidden { display: none; }
-    .zenith-bar-inner {
-      max-width: 1120px;
+    .zb-inner {
+      max-width: 1160px;
       margin: 0 auto;
       padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .zb-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .zb-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
     }
-    .zb-left strong { color: #34d399; }
+    .zb-left strong { color: var(--accent); }
     .zb-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
       background: rgba(255,255,255,0.06);
       padding: 4px;
       border-radius: 999px;
@@ -89,105 +87,116 @@
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all .18s ease;
+      transition: .16s;
     }
     .zb-tab:hover { color: #ffffff; }
-    .zb-tab.active {
-      background: var(--accent);
-      color: #032619;
-    }
-    .zb-custom-btn {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
+    .zb-tab.active { background: var(--accent); color: var(--accent-ink); }
+    .zb-btn {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ffffff;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
-      transition: .18s;
+      transition: .16s;
     }
-    .zb-custom-btn:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+    .zb-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Personalizer Drawer */
-    .personalizer {
+    /* Panel Personalizador */
+    .pers-panel {
       display: none;
-      background: #0c1425;
+      background: #0b1324;
       border-top: 1px solid #1e293b;
-      padding: 14px 18px;
+      padding: 16px 18px;
     }
-    .personalizer.open { display: block; }
-    .pers-inner {
-      max-width: 1120px;
+    .pers-panel.open { display: block; }
+    .pers-wrap {
+      max-width: 1160px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pers-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      justify-content: space-between;
     }
-    .pers-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1;
-      min-width: 240px;
-    }
-    .pers-inputs input {
-      background: #17233a;
+    .pers-input {
+      background: #162238;
       border: 1px solid #334155;
-      color: #fff;
+      color: #ffffff;
       font-family: inherit;
       font-size: 13px;
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
       flex: 1;
-      min-width: 190px;
+      min-width: 200px;
     }
-    .pers-inputs input::placeholder { color: #94a3b8; }
-    .pers-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-xs {
+    .pers-input::placeholder { color: #94a3b8; }
+    .color-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .cdot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform .15s;
+    }
+    .cdot:hover { transform: scale(1.12); }
+    .cdot.active { border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,0.25); }
+    .pers-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-sm {
       font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
-      padding: 8px 13px;
+      font-weight: 800;
+      padding: 8px 14px;
       border-radius: 9px;
       border: none;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-xs-green { background: var(--accent); color: #032619; }
-    .btn-xs-dark { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
-    .copy-feedback {
-      font-size: 12px;
-      color: #34d399;
-      font-weight: 700;
-      display: none;
-    }
+    .btn-sm-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-sm-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .copy-ok { font-size: 12px; color: #4ade80; font-weight: 700; display: none; }
+    .pers-hint { font-size: 11.5px; color: #94a3b8; }
 
-    /* ================= LAYOUT & NAV ================= */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    /* ================= LAYOUT & HEADER ================= */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 
     header {
-      background: rgba(7, 12, 23, 0.92);
+      background: rgba(6, 11, 22, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 13px 0;
       gap: 12px;
     }
     .brand {
@@ -197,135 +206,87 @@
       text-decoration: none;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #032619;
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: var(--accent-ink);
       flex-shrink: 0;
     }
     .brand-text {
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
-      color: #ffffff;
-      line-height: 1.15;
+      font-weight: 800; font-size: 16px; letter-spacing: -0.3px;
+      color: #ffffff; line-height: 1.15;
     }
     .brand-text small {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #34d399;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+      display: block; font-size: 10.5px; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.4px; text-transform: uppercase;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
     .nav-links a.link {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
+      color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; display: none;
     }
-    @media (min-width: 768px) {
-      .nav-links a.link { display: inline-block; }
-    }
+    @media (min-width: 860px) { .nav-links a.link { display: inline-block; } }
     .nav-links a.link:hover { color: #ffffff; }
     .nav-cta {
-      background: var(--accent);
-      color: #032619;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 9px 15px;
-      border-radius: 10px;
+      background: var(--accent); color: var(--accent-ink);
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      padding: 9px 15px; border-radius: 10px; white-space: nowrap;
       transition: .18s;
-      white-space: nowrap;
     }
-    .nav-cta:hover { background: #34d399; }
+    .nav-cta:hover { filter: brightness(1.08); }
 
     /* ================= HERO ================= */
     .hero {
       background:
-        radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.22), transparent 42%),
-        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.14), transparent 38%),
-        linear-gradient(180deg, #070c17 0%, #0d1629 100%);
+        radial-gradient(circle at 82% 16%, var(--accent-glow), transparent 44%),
+        radial-gradient(circle at 12% 86%, rgba(56, 189, 248, 0.14), transparent 40%),
+        linear-gradient(180deg, #060b16 0%, #0d1629 100%);
       color: #ffffff;
-      padding: 46px 0 54px;
+      padding: 50px 0 58px;
       border-bottom: 1px solid #1e293b;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 30px;
       align-items: center;
     }
-    @media (min-width: 880px) {
-      .hero-grid { grid-template-columns: 1.25fr 0.95fr; gap: 36px; }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.95fr; gap: 40px; }
     }
     .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.38);
-      color: #6ee7b7;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 13px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-glow);
+      color: #e2e8f0;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px;
       margin-bottom: 16px;
     }
+    .hero-pill i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
     .hero h1 {
-      font-size: clamp(26px, 4.4vw, 42px);
-      font-weight: 800;
-      line-height: 1.13;
-      letter-spacing: -0.8px;
-      margin-bottom: 14px;
-      color: #ffffff;
+      font-size: clamp(27px, 4.3vw, 43px);
+      font-weight: 800; line-height: 1.13; letter-spacing: -0.9px;
+      margin-bottom: 14px; color: #ffffff;
     }
     .hero p {
-      color: #cbd5e1;
-      font-size: 15.5px;
-      max-width: 580px;
-      margin-bottom: 24px;
+      color: #cbd5e1; font-size: 15.5px; max-width: 580px; margin-bottom: 24px;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-      margin-bottom: 26px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 26px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform .15s ease, background .18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 12px;
+      font-family: inherit; font-weight: 800; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform .15s, filter .18s, background .18s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #032619; }
-    .btn-primary:hover { background: #34d399; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { filter: brightness(1.08); }
     .btn-glass {
-      background: rgba(255,255,255,0.07);
-      color: #f8fafc;
+      background: rgba(255,255,255,0.07); color: #f8fafc;
       border: 1px solid rgba(255,255,255,0.18);
     }
     .btn-glass:hover { background: rgba(255,255,255,0.13); }
@@ -333,605 +294,435 @@
     .btn-dark:hover { background: #1e293b; }
 
     .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
       border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 18px;
-      max-width: 540px;
+      padding-top: 18px; max-width: 540px;
     }
-    .trust-item strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
-      color: #34d399;
-    }
-    .trust-item span {
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
+    .trust-item strong { display: block; font-size: 18px; font-weight: 800; color: var(--accent); }
+    .trust-item span { font-size: 11.5px; color: #94a3b8; }
 
-    /* Hero Right Status Card */
-    .hero-card {
-      background: rgba(15, 23, 42, 0.85);
+    /* Hero Live Panel */
+    .hero-panel {
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 20px;
       padding: 20px;
       box-shadow: var(--shadow-lg);
     }
-    .hc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+    .hp-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 12px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .hc-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .hc-live {
-      font-size: 11px;
-      font-weight: 700;
-      color: #4ade80;
+    .hp-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .hp-badge {
+      font-size: 11px; font-weight: 700; color: #4ade80;
       background: rgba(34, 197, 94, 0.14);
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 3px 9px; border-radius: 999px;
     }
-    .hc-metric-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .hc-box {
+    .hp-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .hp-box {
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 12px; padding: 12px;
     }
-    .hc-box small {
-      display: block;
-      font-size: 10.5px;
-      color: #94a3b8;
-      margin-bottom: 4px;
+    .hp-box small { display: block; font-size: 10.5px; color: #94a3b8; margin-bottom: 3px; }
+    .hp-box strong { font-size: 15px; color: #ffffff; }
+    .hp-ticker {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-glow);
+      border-radius: 12px; padding: 13px;
+      font-size: 12.2px; color: #f1f5f9;
+      min-height: 74px;
+      transition: opacity .25s ease;
     }
-    .hc-box strong {
-      font-size: 15px;
-      color: #ffffff;
+    .hp-ticker strong {
+      color: var(--accent); display: block; margin-bottom: 3px;
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px;
     }
-    .hc-feed {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
-      color: #d1fae5;
-    }
-    .hc-feed strong { color: #34d399; display: block; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* ================= SECTIONS ================= */
-    .section { padding: 48px 0; }
+    .section { padding: 54px 0; }
+    .section-white { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-dark {
-      background: linear-gradient(180deg, #090f1d 0%, #0f172a 100%);
+      background: linear-gradient(180deg, #080e1c 0%, #0f172a 100%);
       color: #f8fafc;
-      border-top: 1px solid #1e293b;
-      border-bottom: 1px solid #1e293b;
+      border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;
     }
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
     }
     .sec-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent-hover);
-      margin-bottom: 5px;
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--accent-dark); margin-bottom: 5px;
     }
-    .section-dark .sec-kicker { color: #34d399; }
+    .section-dark .sec-kicker { color: var(--accent); }
     .sec-head h2 {
-      font-size: clamp(22px, 3.2vw, 30px);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
+      font-size: clamp(22px, 3.2vw, 31px);
+      font-weight: 800; letter-spacing: -0.5px; line-height: 1.2;
     }
-    .sec-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 5px;
-      max-width: 580px;
-    }
+    .sec-sub { font-size: 14px; color: var(--muted); margin-top: 6px; max-width: 600px; }
     .section-dark .sec-sub { color: #94a3b8; }
 
-    /* Filter Pills */
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+    /* Toolbar Catálogo */
+    .cat-toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
     }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .fpill {
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: .15s;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: .15s;
     }
-    .fpill.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+    .fpill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .search-box {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; font-family: inherit; font-size: 13px;
+      min-width: 220px; color: var(--ink);
     }
+    .search-box:focus { outline: none; border-color: var(--accent); }
 
-    /* ================= CATALOG CARDS ================= */
+    /* ================= TARJETAS CATÁLOGO ================= */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform .2s ease, box-shadow .2s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .2s, box-shadow .2s;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .card-visual {
-      height: 175px;
-      position: relative;
-      overflow: hidden;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #ffffff;
+      height: 175px; position: relative; overflow: hidden; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; color: #ffffff;
     }
-    .card-visual svg.bg-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
+    .card-visual svg.bg-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
     .card-visual-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7,12,23,0.18) 0%, rgba(7,12,23,0.78) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,11,22,0.16) 0%, rgba(6,11,22,0.82) 100%);
       z-index: 1;
     }
-    .card-visual-top, .card-visual-bottom {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .cv-top, .cv-bottom {
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .tag-chip {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      letter-spacing: 0.2px;
-    }
-    .tag-emerald { background: rgba(16, 185, 129, 0.88); color: #022c22; }
-    .tag-dark { background: rgba(15, 23, 42, 0.78); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
+    .tag-chip { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .tag-emerald { background: rgba(16, 185, 129, 0.9); color: #022c22; }
     .tag-amber { background: rgba(245, 158, 11, 0.92); color: #451a03; }
+    .tag-dark { background: rgba(15, 23, 42, 0.8); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
     .tag-red { background: rgba(239, 68, 68, 0.92); color: #ffffff; }
+    .card-price { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .card-title { font-size: 16.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .card-loc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .spec { font-size: 11.5px; font-weight: 600; background: #f1f5f9; color: #334155; padding: 4px 9px; border-radius: 7px; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; }
+    .card-btn-sec {
+      padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .card-btn-sec:hover { background: #f8fafc; border-color: #94a3b8; }
+    .card-btn-wa {
+      padding: 10px; border-radius: 10px; background: #0f172a; color: #ffffff;
+      text-decoration: none; font-size: 12.5px; font-weight: 700; text-align: center; transition: .16s;
+    }
+    .card-btn-wa:hover { background: var(--accent); color: var(--accent-ink); }
 
-    .card-price {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    /* ================= ARQUITECTURA INTERACTIVA (4 NODOS) ================= */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
+    .flow-node {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      cursor: pointer;
+      transition: .18s;
+      text-align: left;
     }
-    .card-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .card-loc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .spec {
-      font-size: 11.5px;
-      font-weight: 600;
-      background: #f1f5f9;
-      color: #334155;
-      padding: 4px 9px;
-      border-radius: 7px;
-    }
-    .card-cta {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 11px 14px;
+    .flow-node:hover { border-color: #94a3b8; }
+    .flow-node.active {
       background: #0f172a;
       color: #ffffff;
-      border-radius: 11px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .18s;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
     }
-    .card-cta:hover { background: var(--accent); color: #032619; }
+    .fn-num {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.7px; color: var(--accent-dark); margin-bottom: 5px;
+    }
+    .flow-node.active .fn-num { color: var(--accent); }
+    .fn-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .fn-short { font-size: 12.5px; color: var(--muted); }
+    .flow-node.active .fn-short { color: #cbd5e1; }
+    .flow-detail-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .flow-detail-box h4 { color: #ffffff; font-size: 15px; margin-bottom: 4px; }
+    .flow-detail-box p { font-size: 13.5px; color: #cbd5e1; max-width: 740px; }
+    .flow-tag {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-glow);
+      font-size: 11.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    /* ================= INTERACTIVE AI SIMULATOR ================= */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (min-width: 900px) {
-      .sim-grid { grid-template-columns: 1.05fr 0.95fr; }
-    }
+    /* ================= SIMULADOR AGENTE IA + SHEETS ================= */
+    .sim-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+    @media (min-width: 920px) { .sim-grid { grid-template-columns: 1.08fr 0.92fr; } }
 
     .wa-phone {
-      background: #0b141a;
-      border: 1.5px solid #2a3942;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      background: #0b141a; border: 1.5px solid #2a3942;
+      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-lg);
     }
     .wa-header {
-      background: #1f2c34;
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: #1f2c34; padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid #2a3942;
     }
     .wa-profile { display: flex; align-items: center; gap: 10px; }
     .wa-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #10b981, #0ea5e9);
-      color: #032619;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      color: var(--accent-ink); font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
     }
     .wa-name { font-size: 13.5px; font-weight: 800; color: #e9edef; }
-    .wa-sub { font-size: 11px; color: #34d399; }
+    .wa-sub { font-size: 11px; color: var(--accent); }
     .wa-reset {
-      background: rgba(255,255,255,0.08);
-      border: none;
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      background: rgba(255,255,255,0.08); border: none; color: #cbd5e1;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer;
     }
     .wa-messages {
-      padding: 16px;
-      min-height: 290px;
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 16px; min-height: 280px; max-height: 360px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
       background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
       background-size: 18px 18px;
     }
     .bubble {
-      max-width: 88%;
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 13px;
-      line-height: 1.45;
-      animation: fadeUp .22s ease;
+      max-width: 88%; padding: 10px 13px; border-radius: 13px;
+      font-size: 13px; line-height: 1.46; animation: fadeUp .2s ease;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .bubble-in {
-      align-self: flex-start;
-      background: #202c33;
-      color: #e9edef;
-      border-top-left-radius: 3px;
-    }
-    .bubble-out {
-      align-self: flex-end;
-      background: #005c4b;
-      color: #e9edef;
-      border-top-right-radius: 3px;
-    }
-    .bubble-time {
-      display: block;
-      text-align: right;
-      font-size: 10px;
-      color: #94a3b8;
-      margin-top: 4px;
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .bubble-in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 3px; }
+    .bubble-out { align-self: flex-end; background: #005c4b; color: #e9edef; border-top-right-radius: 3px; }
+    .bubble-time { display: block; text-align: right; font-size: 10px; color: #94a3b8; margin-top: 4px; }
     .bubble-out .bubble-time { color: #a7f3d0; }
 
-    .wa-prompts {
-      background: #111b21;
-      border-top: 1px solid #2a3942;
-      padding: 12px 14px;
+    .wa-input-row {
+      display: flex; gap: 8px; padding: 10px 12px;
+      background: #1f2c34; border-top: 1px solid #2a3942;
     }
-    .wa-prompts-label {
-      font-size: 11px;
-      color: #94a3b8;
-      font-weight: 700;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .wa-input-row input {
+      flex: 1; background: #2a3942; border: none; border-radius: 10px;
+      padding: 10px 12px; color: #ffffff; font-family: inherit; font-size: 13px;
     }
-    .prompt-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .wa-input-row input::placeholder { color: #94a3b8; }
+    .wa-input-row input:focus { outline: 1px solid var(--accent); }
+    .wa-send-btn {
+      background: var(--accent); color: var(--accent-ink); border: none;
+      border-radius: 10px; padding: 0 16px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
     }
-    .prompt-btn {
-      text-align: left;
-      background: #1f2c34;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: .16s;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .prompt-btn:hover {
-      border-color: var(--accent);
-      background: #263842;
-      color: #ffffff;
-    }
-    .prompt-btn span.go { color: #34d399; font-weight: 800; }
 
-    /* Live Backend / Sheets Panel */
-    .backend-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .wa-prompts { background: #111b21; border-top: 1px solid #2a3942; padding: 12px 14px; }
+    .wa-prompts-label { font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .prompt-btns { display: flex; flex-direction: column; gap: 7px; }
+    .prompt-btn {
+      text-align: left; background: #1f2c34; border: 1px solid #334155; color: #e2e8f0;
+      font-family: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: .16s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .sheet-card {
-      background: #111c33;
-      border: 1px solid #24324d;
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .sheet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-    .sheet-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #34d399;
-    }
-    .sheet-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #94a3b8;
-      background: rgba(255,255,255,0.06);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    .data-table th {
-      text-align: left;
-      padding: 7px 8px;
-      background: rgba(255,255,255,0.05);
-      color: #94a3b8;
-      font-size: 11px;
-      border-bottom: 1px solid #24324d;
-    }
-    .data-table td {
-      padding: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      color: #e2e8f0;
-      transition: background .3s ease;
-    }
-    .data-table tr.flash td {
-      background: rgba(16, 185, 129, 0.25);
-      color: #ffffff;
-    }
-    .st-pill {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
+    .prompt-btn:hover { border-color: var(--accent); background: #263842; color: #ffffff; }
+    .prompt-btn span.go { color: var(--accent); font-weight: 800; white-space: nowrap; }
+
+    /* Sheets Backend Panel */
+    .backend-stack { display: flex; flex-direction: column; gap: 14px; }
+    .sheet-card { background: #111c33; border: 1px solid #24324d; border-radius: 16px; padding: 16px; }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .sheet-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); }
+    .sheet-badge { font-size: 10.5px; font-weight: 700; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .data-table th { text-align: left; padding: 7px 8px; background: rgba(255,255,255,0.05); color: #94a3b8; font-size: 11px; border-bottom: 1px solid #24324d; }
+    .data-table td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; transition: background .3s; }
+    .data-table tr.flash td { background: var(--accent-glow); color: #ffffff; }
+    .st-pill { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
     .st-ok { background: rgba(16,185,129,0.2); color: #4ade80; }
     .st-zero { background: rgba(245,158,11,0.22); color: #fbbf24; }
     .st-new { background: rgba(56,189,248,0.22); color: #7dd3fc; }
 
-    /* ================= LEAD CAPTURE FORM ================= */
+    /* ================= COTIZADOR / ESTIMADOR INTERACTIVO ================= */
+    .calc-grid {
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch;
+    }
+    @media (min-width: 860px) { .calc-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .calc-box {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .calc-control { margin-bottom: 18px; }
+    .calc-control label {
+      display: flex; justify-content: space-between; font-size: 13px;
+      font-weight: 700; color: #334155; margin-bottom: 8px;
+    }
+    .calc-control label span { color: var(--accent-dark); font-weight: 800; }
+    .calc-control input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .calc-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .calc-opt {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 8px 13px; border-radius: 10px; cursor: pointer;
+    }
+    .calc-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+    .calc-result {
+      background: linear-gradient(155deg, #0b1324 0%, #16243d 100%);
+      color: #ffffff; border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #24324d;
+    }
+    .calc-res-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); font-weight: 800; margin-bottom: 8px; }
+    .calc-res-val { font-size: 32px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; }
+    .calc-res-desc { font-size: 13px; color: #cbd5e1; margin-bottom: 18px; }
+
+    /* ================= FORMULARIO FILTRO ================= */
     .form-wrap {
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-md);
+      background: var(--surface); border: 1px solid #cbd5e1;
+      border-radius: 20px; padding: 26px; box-shadow: var(--shadow-md);
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 6px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
     .field input, .field select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--ink);
-      background: #f8fafc;
-      transition: .15s;
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 11px;
+      font-family: inherit; font-size: 14px; color: var(--ink); background: #f8fafc;
     }
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
-    }
-    .form-bottom {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); background: #ffffff; }
+    .form-bottom { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .form-note { font-size: 12.5px; color: var(--muted); }
     .toast-ok {
-      display: none;
-      margin-top: 14px;
-      background: #ecfdf5;
-      border: 1px solid #6ee7b7;
-      color: #065f46;
-      padding: 12px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
+      display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #6ee7b7;
+      color: #065f46; padding: 12px 15px; border-radius: 12px; font-size: 13px; font-weight: 600;
     }
 
-    /* ================= FOOTER ================= */
+    /* ================= FAQ ACORDEÓN ================= */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+    .faq-item {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; padding: 16px 18px;
+      font-family: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-q span { color: var(--accent-dark); font-size: 18px; font-weight: 800; }
+    .faq-a {
+      display: none; padding: 0 18px 16px; font-size: 13.5px; color: var(--muted); line-height: 1.55;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ================= MODAL DETALLE TARJETA ================= */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(6, 11, 22, 0.72);
+      backdrop-filter: blur(4px); z-index: 60; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #ffffff; border-radius: 20px; max-width: 520px; width: 100%;
+      overflow: hidden; box-shadow: var(--shadow-lg); animation: fadeUp .18s ease;
+    }
+    .modal-top {
+      background: #0f172a; color: #ffffff; padding: 20px 22px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.12); border: none; color: #ffffff;
+      width: 30px; height: 30px; border-radius: 8px; font-size: 16px; cursor: pointer;
+    }
+    .modal-body { padding: 20px 22px; }
+    .modal-body p { font-size: 13.8px; color: var(--muted); margin-bottom: 14px; }
+
+    /* ================= FOOTER & DOCK ================= */
     footer {
-      background: #04070f;
-      color: #94a3b8;
-      padding: 26px 0 84px;
-      border-top: 1px solid #1e293b;
-      font-size: 13px;
+      background: #03060d; color: #94a3b8; padding: 28px 0 84px;
+      border-top: 1px solid #1e293b; font-size: 13px;
     }
     @media (min-width: 768px) { footer { padding-bottom: 28px; } }
-    .foot-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     footer strong { color: #ffffff; }
-    footer a { color: #34d399; text-decoration: none; font-weight: 700; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
 
-    /* Mobile Sticky CTA Bar */
     .mobile-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(7, 12, 23, 0.95);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(52, 211, 153, 0.35);
-      padding: 10px 14px;
-      display: flex;
-      gap: 8px;
-      z-index: 35;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(6, 11, 22, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--accent-glow);
+      padding: 10px 14px; display: flex; gap: 8px; z-index: 45;
     }
     .mobile-dock a {
-      flex: 1;
-      text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: none;
+      flex: 1; text-align: center; padding: 10px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 800; text-decoration: none;
     }
     @media (min-width: 768px) { .mobile-dock { display: none; } }
   </style>
 </head>
 <body>
 
-  <!-- BARRA DE CONTROL ZENITH (Se oculta automáticamente cuando abres un link con &vista=cliente) -->
+  <!-- BARRA DE CONTROL ZENITH (Desaparece automáticamente cuando el cliente abre su enlace limpio) -->
   <div class="zenith-bar" id="zenithBar">
-    <div class="zenith-bar-inner">
+    <div class="zb-inner">
       <div class="zb-left">
         <span class="zb-dot"></span>
-        <span>Demo Interactiva <strong>Zenith</strong> · Elige giro:</span>
+        <span>Demostrador <strong>Zenith</strong> · Elige giro:</span>
       </div>
-      <div class="zb-tabs" id="giroTabs">
+      <div class="zb-tabs">
         <button class="zb-tab active" data-giro="inmobiliaria" onclick="setGiro('inmobiliaria')">Inmobiliaria</button>
-        <button class="zb-tab" data-giro="eventos" onclick="setGiro('eventos')">Terraza / Eventos</button>
+        <button class="zb-tab" data-giro="eventos" onclick="setGiro('eventos')">Salón / Eventos</button>
         <button class="zb-tab" data-giro="tienda" onclick="setGiro('tienda')">Tienda / Inventario</button>
-        <button class="zb-tab" data-giro="clinica" onclick="setGiro('clinica')">Clínica / Servicios</button>
+        <button class="zb-tab" data-giro="clinica" onclick="setGiro('clinica')">Clínica / Citas</button>
+        <button class="zb-tab" data-giro="taller" onclick="setGiro('taller')">Taller / Servicios</button>
       </div>
-      <button class="zb-custom-btn" onclick="togglePersonalizer()">⚙ Personalizar con nombre de cliente</button>
+      <button class="zb-btn" onclick="togglePersonalizer()">⚙ Personalizar para un negocio</button>
     </div>
 
-    <div class="personalizer" id="personalizerBox">
-      <div class="pers-inner">
-        <div class="pers-inputs">
-          <input type="text" id="customNameInput" placeholder="Ej. Edificam Inmobiliaria o Ferretería San Martín" oninput="applyCustomName()" />
-          <input type="text" id="customCityInput" placeholder="Ciudad (ej. Tepatitlán, Jal.)" value="Tepatitlán de Morelos, Jal." oninput="applyCustomName()" />
+    <div class="pers-panel" id="persPanel">
+      <div class="pers-wrap">
+        <div class="pers-row">
+          <input class="pers-input" type="text" id="customNameInput" placeholder="Nombre del negocio (ej. Edificam Inmobiliaria, Refaccionaria Central...)" oninput="applyCustom()" />
+          <input class="pers-input" type="text" id="customCityInput" placeholder="Ciudad opcional (ej. Guadalajara, Jal.)" oninput="applyCustom()" style="max-width: 260px;" />
+          <div class="color-dots">
+            <span>Color:</span>
+            <button class="cdot active" data-theme="emerald" style="background:#10b981;" title="Esmeralda" onclick="setTheme('emerald')"></button>
+            <button class="cdot" data-theme="blue" style="background:#38bdf8;" title="Azul Ejecutivo" onclick="setTheme('blue')"></button>
+            <button class="cdot" data-theme="amber" style="background:#f59e0b;" title="Dorado / Ámbar" onclick="setTheme('amber')"></button>
+            <button class="cdot" data-theme="rose" style="background:#f43f5e;" title="Rojo / Coral" onclick="setTheme('rose')"></button>
+          </div>
         </div>
         <div class="pers-actions">
-          <button class="btn-xs btn-xs-green" onclick="copyClientLink()">Copiar enlace limpio para cliente</button>
-          <button class="btn-xs btn-xs-dark" onclick="resetCustomName()">Restablecer</button>
-          <span class="copy-feedback" id="copyFeedback">✓ ¡Enlace copiado!</span>
+          <button class="btn-sm btn-sm-accent" onclick="copyClientLink()">Copiar enlace limpio para enviar al cliente</button>
+          <button class="btn-sm btn-sm-ghost" onclick="previewClientMode()">Ver como cliente (ocultar barra)</button>
+          <button class="btn-sm btn-sm-ghost" onclick="resetCustom()">Restablecer genérico</button>
+          <span class="copy-ok" id="copyOk">✓ Enlace copiado. Al abrirlo ya sale con su nombre y sin esta barra.</span>
         </div>
+        <div class="pers-hint">Tip: No necesitas editar código ni subir nada nuevo. Solo escribe el nombre del prospecto, elige su giro y copia el enlace.</div>
       </div>
     </div>
   </div>
@@ -940,17 +731,19 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <div class="brand-mark" id="brandInitials">AI</div>
+        <div class="brand-mark" id="brandInitials">IN</div>
         <div class="brand-text">
-          <span id="brandTitle">Altos Inmobiliaria</span>
-          <small id="brandSub">Vitrina + Agente IA 24/7</small>
+          <span id="brandTitle">Inmobiliaria Modelo</span>
+          <small id="brandSub">Vitrina Web + Agente IA 24/7</small>
         </div>
       </a>
       <nav class="nav-links">
         <a class="link" href="#catalogo">Catálogo</a>
-        <a class="link" href="#simulador">Prueba IA en vivo</a>
-        <a class="link" href="#filtro">Filtro automático</a>
-        <a class="nav-cta" href="#filtro" id="navCta">Cotizar ahora</a>
+        <a class="link" href="#flujo">Cómo funciona</a>
+        <a class="link" href="#simulador">Probar IA</a>
+        <a class="link" href="#estimador">Estimador</a>
+        <a class="link" href="#faq">Dudas</a>
+        <a class="nav-cta" href="#filtro">Cotizar ahora</a>
       </nav>
     </div>
   </header>
@@ -959,92 +752,116 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-pill" id="heroPill">Tepatitlán de Morelos, Jal. · Atención inmediata</div>
-        <h1 id="heroTitle">Encuentra propiedades en Tepatitlán sin esperar horas por respuesta</h1>
-        <p id="heroSub">Catálogo móvil actualizado en tiempo real y asistente automático que filtra compra, renta, zona y presupuesto las 24 horas.</p>
+        <div class="hero-pill"><i></i><span id="heroPill">Atención Comercial Automatizada · 24/7</span></div>
+        <h1 id="heroTitle">Propiedades disponibles al instante, sin esperar horas por respuesta</h1>
+        <p id="heroSub">Catálogo móvil rápido y asistente de IA en WhatsApp que responde dudas, consulta disponibilidad real y entrega prospectos calificados directo a tu hoja de control.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#simulador">Probar Agente IA en vivo →</a>
-          <a class="btn btn-glass" href="#catalogo">Ver catálogo interactivo</a>
+          <a class="btn btn-glass" href="#catalogo">Explorar catálogo</a>
         </div>
         <div class="trust-strip">
-          <div class="trust-item"><strong>&lt; 3 seg</strong><span>Respuesta automática</span></div>
+          <div class="trust-item"><strong>&lt; 3 seg</strong><span>Tiempo de respuesta</span></div>
           <div class="trust-item"><strong>24 / 7</strong><span>Noches y fines</span></div>
-          <div class="trust-item"><strong>100%</strong><span>Registro en Sheets</span></div>
+          <div class="trust-item"><strong>100%</strong><span>Registro automático</span></div>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hc-top">
-          <div class="hc-title" id="hcTitle">Panel en vivo · Operación Automática</div>
-          <span class="hc-live">● Activo 24/7</span>
+      <div class="hero-panel">
+        <div class="hp-top">
+          <div class="hp-title">Monitor de Operación Automática</div>
+          <span class="hp-badge">● Sistema activo</span>
         </div>
-        <div class="hc-metric-row">
-          <div class="hc-box">
-            <small id="hcM1Label">Catálogo conectado</small>
-            <strong id="hcM1Val">Google Sheets</strong>
+        <div class="hp-kpis">
+          <div class="hp-box">
+            <small>Base conectada</small>
+            <strong id="hpBase">Google Sheets</strong>
           </div>
-          <div class="hc-box">
-            <small id="hcM2Label">Canal principal</small>
-            <strong id="hcM2Val">WhatsApp API</strong>
+          <div class="hp-box">
+            <small>Canal de cierre</small>
+            <strong>WhatsApp + Agenda</strong>
           </div>
         </div>
-        <div class="hc-feed">
-          <strong>Última acción automática</strong>
-          <span id="hcFeedText">Prospecto calificado (Compra · $3M–$5M · Zona Norte) guardado en Sheets y asignado a asesor en 4 segundos.</span>
+        <div class="hp-ticker" id="hpTicker">
+          <strong>Actividad reciente en tiempo real</strong>
+          <span id="hpTickerText">Cargando actividad...</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CATÁLOGO INTERACTIVO -->
+  <!-- 1. CATÁLOGO INTERACTIVO CON BÚSQUEDA Y MODAL -->
   <section class="section" id="catalogo">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Producto 1 · Vitrina Web Móvil</div>
-          <h2 id="catTitle">Propiedades destacadas</h2>
-          <p class="sec-sub" id="catSub">Filtra por categoría y toca cualquier tarjeta para enviar consulta directa prellenada a WhatsApp.</p>
+          <div class="sec-kicker">Módulo 1 · Vitrina Web Interactiva</div>
+          <h2 id="catTitle">Catálogo destacado</h2>
+          <p class="sec-sub" id="catSub">Filtra por categoría, busca en tiempo real o toca cualquier tarjeta para ver la ficha completa y cotizar por WhatsApp.</p>
         </div>
-        <div class="filter-pills" id="filterPills"></div>
       </div>
+
+      <div class="cat-toolbar">
+        <div class="filter-pills" id="filterPills"></div>
+        <input type="search" class="search-box" id="catSearch" placeholder="Buscar en el catálogo..." oninput="renderCards()" />
+      </div>
+
       <div class="cards-grid" id="cardsGrid"></div>
     </div>
   </section>
 
-  <!-- SIMULADOR EN VIVO DE AGENTE IA + SHEETS -->
+  <!-- 2. FLUJO DE ARQUITECTURA INTERACTIVO -->
+  <section class="section section-white" id="flujo">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Módulo 2 · Automatización en Segundo Plano</div>
+          <h2>Qué ocurre automáticamente cuando escribe un cliente</h2>
+          <p class="sec-sub">Toca cada etapa para ver cómo trabajan juntos tu vitrina web, WhatsApp, tu hoja de inventario/precios y el calendario sin intervención manual.</p>
+        </div>
+      </div>
+
+      <div class="flow-grid" id="flowGrid"></div>
+      <div class="flow-detail-box" id="flowDetailBox"></div>
+    </div>
+  </section>
+
+  <!-- 3. SIMULADOR EN VIVO DE AGENTE IA + GOOGLE SHEETS -->
   <section class="section section-dark" id="simulador">
     <div class="container">
       <div class="sec-head">
         <div>
-          <div class="sec-kicker">Producto 3 · Simulador Interactivo Agente IA 24/7</div>
-          <h2 id="simTitle">Prueba cómo responde la IA conectada a tu negocio</h2>
-          <p class="sec-sub" id="simSub">Toca cualquiera de las preguntas debajo del celular para ver cómo la IA consulta la hoja de control en tiempo real, resuelve dudas (incluso si está agotado u ocupado) y registra al cliente.</p>
+          <div class="sec-kicker">Módulo 3 · Simulador Interactivo Agente IA 24/7</div>
+          <h2>Prueba la IA en vivo (puedes tocar un escenario o escribir tu propia duda)</h2>
+          <p class="sec-sub">Observa cómo el asistente consulta la tabla de la derecha en tiempo real, maneja productos agotados o fechas ocupadas sin mentir y registra al prospecto al instante.</p>
         </div>
       </div>
 
       <div class="sim-grid">
-        <!-- Teléfono WhatsApp -->
         <div class="wa-phone">
           <div class="wa-header">
             <div class="wa-profile">
-              <div class="wa-avatar" id="waAvatar">AI</div>
+              <div class="wa-avatar" id="waAvatar">IN</div>
               <div>
-                <div class="wa-name" id="waName">Asistente IA · Altos Inmobiliaria</div>
+                <div class="wa-name" id="waName">Asistente IA</div>
                 <div class="wa-sub" id="waStatus">● En línea · Respuesta automática</div>
               </div>
             </div>
-            <button class="wa-reset" onclick="resetChat()">Reiniciar</button>
+            <button class="wa-reset" onclick="resetChat()">Reiniciar chat</button>
           </div>
 
           <div class="wa-messages" id="waMessages"></div>
 
+          <form class="wa-input-row" onsubmit="handleCustomChat(event)">
+            <input type="text" id="waUserInput" placeholder="Escribe una prueba (ej. precio, horario, agotado, cita)..." autocomplete="off" />
+            <button type="submit" class="wa-send-btn">Enviar</button>
+          </form>
+
           <div class="wa-prompts">
-            <div class="wa-prompts-label">Haz clic en un escenario para probar la IA:</div>
+            <div class="wa-prompts-label">O dispara un escenario rápido con 1 clic:</div>
             <div class="prompt-btns" id="promptBtns"></div>
           </div>
         </div>
 
-        <!-- Panel Derecho: Base de Datos + Registro de Leads en Vivo -->
         <div class="backend-stack">
           <div class="sheet-card">
             <div class="sheet-top">
@@ -1059,15 +876,15 @@
 
           <div class="sheet-card">
             <div class="sheet-top">
-              <div class="sheet-title">2. Registro automático de prospectos (Sheets + Alerta)</div>
+              <div class="sheet-title">2. Registro automático de prospectos y alertas</div>
               <span class="sheet-badge" id="leadCounter">2 registros</span>
             </div>
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Hora</th>
-                  <th>Cliente / Solicitud</th>
-                  <th>Estado</th>
+                  <th>Solicitud detectada</th>
+                  <th>Estatus</th>
                 </tr>
               </thead>
               <tbody id="leadsLogBody"></tbody>
@@ -1078,18 +895,53 @@
     </div>
   </section>
 
-  <!-- FORMULARIO FILTRO DE CAPTACIÓN -->
-  <section class="section" id="filtro">
+  <!-- 4. ESTIMADOR INTERACTIVO -->
+  <section class="section" id="estimador">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Módulo 4 · Pre-Cotizador Dinámico</div>
+          <h2 id="calcTitle">Calcula una referencia al instante</h2>
+          <p class="sec-sub" id="calcSub">Herramienta interactiva para que el cliente filtre su presupuesto antes de hablar con un asesor.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-box">
+          <div class="calc-control">
+            <label><span id="rangeLabel">Cantidad / Nivel</span><span id="rangeValDisplay"></span></label>
+            <input type="range" id="calcRange" oninput="updateCalc()" />
+          </div>
+          <div class="calc-control" style="margin-bottom:0;">
+            <label><span id="optLabel">Modalidad / Nivel de servicio</span></label>
+            <div class="calc-options" id="calcOptions"></div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <div class="calc-res-kicker" id="calcResKicker">Estimación de referencia</div>
+            <div class="calc-res-val" id="calcResVal">$0 MXN</div>
+            <p class="calc-res-desc" id="calcResDesc"></p>
+          </div>
+          <a id="calcWaBtn" href="#" target="_blank" class="btn btn-primary" style="width:100%;">Enviar esta estimación por WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FORMULARIO FILTRO DE CAPTACIÓN -->
+  <section class="section section-white" id="filtro">
     <div class="container">
       <div class="form-wrap">
-        <div class="sec-kicker">Producto 1 + 2 · Captación Sin Fricción</div>
-        <h2 id="formTitle" style="font-size: 24px; font-weight: 800; letter-spacing: -0.4px;">Filtro rápido de clientes (30 segundos)</h2>
-        <p class="sec-sub" id="formDesc">Al enviar, el prospecto queda registrado arriba en la tabla en vivo y se abre WhatsApp con sus datos ya ordenados para cerrar rápido.</p>
+        <div class="sec-kicker">Módulo 5 · Filtro Automático de Prospectos</div>
+        <h2 id="formTitle" style="font-size: 24px; font-weight: 800; letter-spacing: -0.4px;">Solicitud rápida (30 segundos)</h2>
+        <p class="sec-sub" id="formDesc">Al enviarlo, el prospecto se registra en la tabla en vivo de arriba y abre WhatsApp con toda su información lista.</p>
 
         <form id="leadForm" onsubmit="handleLeadSubmit(event)">
           <div class="form-grid" id="formFields"></div>
           <div class="form-bottom">
-            <span class="form-note">Sin descargas ni registros largos. Compatible con Google Sheets y alertas automáticas.</span>
+            <span class="form-note">Conectado a WhatsApp y compatible con Google Sheets, correo y alertas instantáneas.</span>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary">Registrar y abrir WhatsApp →</button>
               <a id="tallyBtn" class="btn btn-dark" href="#" target="_blank" style="display:none;">Abrir formulario Tally</a>
@@ -1101,51 +953,88 @@
     </div>
   </section>
 
+  <!-- 6. PREGUNTAS FRECUENTES -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Módulo 6 · Atención de Objeciones</div>
+          <h2>Preguntas frecuentes del negocio</h2>
+          <p class="sec-sub">El cliente resuelve sus dudas principales desde la página y el Agente de IA usa esta misma información para responder en WhatsApp.</p>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <div class="container foot-row">
-      <div><strong id="footBrand">Altos Inmobiliaria</strong> · <span id="footCity">Tepatitlán de Morelos, Jal.</span></div>
-      <div>Sistema y automatización por <a href="https://zenithautomatizacion.vercel.app/" target="_blank">Zenith Automatización</a> · WhatsApp <strong>378 102 8734</strong></div>
+      <div><strong id="footBrand">Inmobiliaria Modelo</strong> · <span id="footCity">Atención Comercial 24/7</span></div>
+      <div>Sistema web y automatización por <a href="https://zenithautomatizacion.vercel.app/" target="_blank">Zenith Automatización</a> · WhatsApp <strong>378 102 8734</strong></div>
     </div>
   </footer>
 
-  <!-- BARRA INFERIOR MÓVIL -->
+  <!-- MODAL FICHA DE PRODUCTO -->
+  <div class="modal-bg" id="itemModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <span class="tag-chip tag-emerald" id="modalBadge" style="display:inline-block; margin-bottom:6px;"></span>
+          <h3 id="modalTitle" style="font-size:18px; line-height:1.25;"></h3>
+          <div id="modalPrice" style="font-size:20px; font-weight:800; color:var(--accent); margin-top:4px;"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalLoc" style="font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:10px;"></div>
+        <p id="modalDesc"></p>
+        <div class="specs" id="modalSpecs" style="margin-bottom:18px;"></div>
+        <a id="modalWa" href="#" target="_blank" class="btn btn-primary" style="width:100%;">Pedir informes de esta opción por WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA MÓVIL INFERIOR -->
   <div class="mobile-dock">
     <a href="#simulador" style="background:#1e293b; color:#f8fafc;">Probar IA</a>
-    <a href="#filtro" style="background:#10b981; color:#032619;">Cotizar / WhatsApp</a>
+    <a href="#filtro" style="background:var(--accent); color:var(--accent-ink);">Cotizar / WhatsApp</a>
   </div>
 
   <script>
-    // ===============================================================
-    // CONFIGURACIÓN BASE ZENITH
-    // ===============================================================
     const CONFIG = {
-      whatsappNumber: "523781028734", // Número de WhatsApp de pruebas / Zenith
-      tallyUrl: "", // Opcional: pega aquí tu link de Tally
+      whatsappNumber: "523781028734",
+      tallyUrl: "",
       defaultGiro: "inmobiliaria"
     };
 
-    // Ilustraciones SVG elegantes (nunca fallan ni se rompen por internet)
+    const THEMES = {
+      emerald: { accent: "#10b981", dark: "#059669", ink: "#022c22", glow: "rgba(16,185,129,0.24)", soft: "rgba(16,185,129,0.12)" },
+      blue:    { accent: "#38bdf8", dark: "#0284c7", ink: "#082f49", glow: "rgba(56,189,248,0.24)", soft: "rgba(56,189,248,0.12)" },
+      amber:   { accent: "#f59e0b", dark: "#d97706", ink: "#451a03", glow: "rgba(245,158,11,0.24)", soft: "rgba(245,158,11,0.12)" },
+      rose:    { accent: "#f43f5e", dark: "#e11d48", ink: "#ffffff", glow: "rgba(244,63,94,0.24)", soft: "rgba(244,63,94,0.12)" }
+    };
+
     function makeCardSVG(type, palette) {
       const [c1, c2, acc] = palette;
+      const uid = type + c1.slice(1) + c2.slice(1);
       if (type === 'house') {
         return `<svg class="bg-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="g_${c1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-          <rect width="400" height="200" fill="url(#g_${c1.slice(1)})"/>
-          <circle cx="330" cy="40" r="55" fill="${acc}" fill-opacity="0.16"/>
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#${uid})"/>
+          <circle cx="330" cy="40" r="55" fill="${acc}" fill-opacity="0.18"/>
           <path d="M55 170 L55 95 L155 48 L255 95 L255 170 Z" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
           <rect x="215" y="75" width="125" height="95" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-          <rect x="92" y="102" width="44" height="34" rx="3" fill="${acc}" fill-opacity="0.35"/>
+          <rect x="92" y="102" width="44" height="34" rx="3" fill="${acc}" fill-opacity="0.36"/>
           <rect x="152" y="102" width="44" height="34" rx="3" fill="${acc}" fill-opacity="0.22"/>
-          <rect x="242" y="98" width="72" height="28" rx="3" fill="rgba(255,255,255,0.14)"/>
           <line x1="20" y1="170" x2="380" y2="170" stroke="${acc}" stroke-opacity="0.45" stroke-width="2"/>
         </svg>`;
       }
       if (type === 'event') {
         return `<svg class="bg-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="ge_${c1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-          <rect width="400" height="200" fill="url(#ge_${c1.slice(1)})"/>
-          <path d="M0 45 Q100 95 200 50 T400 55" fill="none" stroke="${acc}" stroke-opacity="0.5" stroke-width="1.5"/>
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#${uid})"/>
+          <path d="M0 45 Q100 95 200 50 T400 55" fill="none" stroke="${acc}" stroke-opacity="0.55" stroke-width="1.5"/>
           <circle cx="65" cy="68" r="4" fill="${acc}"/><circle cx="135" cy="67" r="4" fill="#fde68a"/><circle cx="205" cy="50" r="4" fill="${acc}"/><circle cx="285" cy="64" r="4" fill="#fde68a"/><circle cx="350" cy="58" r="4" fill="${acc}"/>
           <path d="M70 175 L70 110 Q140 82 210 110 L210 175" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
           <path d="M210 175 L210 115 Q275 90 340 115 L340 175" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
@@ -1153,171 +1042,249 @@
       }
       if (type === 'store') {
         return `<svg class="bg-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="gs_${c1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-          <rect width="400" height="200" fill="url(#gs_${c1.slice(1)})"/>
-          <circle cx="315" cy="115" r="78" fill="none" stroke="${acc}" stroke-opacity="0.22" stroke-width="14" stroke-dasharray="18 10"/>
-          <circle cx="315" cy="115" r="42" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-          <rect x="44" y="62" width="140" height="86" rx="10" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-          <rect x="60" y="82" width="65" height="8" rx="4" fill="${acc}" fill-opacity="0.7"/>
-          <rect x="60" y="100" width="102" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
-          <rect x="60" y="116" width="84" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#${uid})"/>
+          <circle cx="315" cy="115" r="76" fill="none" stroke="${acc}" stroke-opacity="0.22" stroke-width="14" stroke-dasharray="18 10"/>
+          <circle cx="315" cy="115" r="40" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+          <rect x="44" y="60" width="144" height="88" rx="10" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <rect x="60" y="80" width="68" height="8" rx="4" fill="${acc}" fill-opacity="0.75"/>
+          <rect x="60" y="98" width="104" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+          <rect x="60" y="114" width="82" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>
+        </svg>`;
+      }
+      if (type === 'clinic') {
+        return `<svg class="bg-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+          <rect width="400" height="200" fill="url(#${uid})"/>
+          <circle cx="305" cy="85" r="65" fill="${acc}" fill-opacity="0.16"/>
+          <rect x="292" y="55" width="26" height="60" rx="6" fill="rgba(255,255,255,0.2)"/>
+          <rect x="275" y="72" width="60" height="26" rx="6" fill="rgba(255,255,255,0.2)"/>
+          <path d="M25 135 L110 135 L130 98 L152 155 L174 115 L192 135 L255 135" fill="none" stroke="${acc}" stroke-width="2.5" stroke-opacity="0.75"/>
         </svg>`;
       }
       return `<svg class="bg-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="gc_${c1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-        <rect width="400" height="200" fill="url(#gc_${c1.slice(1)})"/>
-        <circle cx="305" cy="85" r="65" fill="${acc}" fill-opacity="0.16"/>
-        <rect x="292" y="55" width="26" height="60" rx="6" fill="rgba(255,255,255,0.2)"/>
-        <rect x="275" y="72" width="60" height="26" rx="6" fill="rgba(255,255,255,0.2)"/>
-        <path d="M25 135 L110 135 L130 98 L152 155 L174 115 L192 135 L255 135" fill="none" stroke="${acc}" stroke-width="2.5" stroke-opacity="0.75"/>
+        <defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="400" height="200" fill="url(#${uid})"/>
+        <polygon points="310,35 365,67 365,132 310,165 255,132 255,67" fill="none" stroke="${acc}" stroke-opacity="0.32" stroke-width="3"/>
+        <circle cx="310" cy="100" r="24" fill="${acc}" fill-opacity="0.22"/>
+        <path d="M40 155 L190 155" stroke="${acc}" stroke-opacity="0.5" stroke-width="2"/>
+        <rect x="45" y="65" width="135" height="68" rx="10" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+        <rect x="62" y="85" width="76" height="7" rx="3" fill="${acc}" fill-opacity="0.7"/>
+        <rect x="62" y="102" width="98" height="6" rx="3" fill="rgba(255,255,255,0.22)"/>
       </svg>`;
     }
 
+    const FLOW_STEPS = [
+      {
+        num: "Paso 1 · Entrada",
+        title: "Cliente escribe o entra a la web",
+        short: "Desde Instagram, Google Maps o WhatsApp a cualquier hora.",
+        detailTitle: "Captura sin pérdidas 24/7",
+        detailText: "En vez de dejar al prospecto esperando hasta el día siguiente, el sistema responde en menos de 3 segundos en WhatsApp o le muestra la vitrina web ordenada en su celular.",
+        tag: "WhatsApp API + Web Móvil"
+      },
+      {
+        num: "Paso 2 · Cerebro IA",
+        title: "Interpreta y califica la solicitud",
+        short: "Entiende qué busca, presupuesto, fecha o modelo exacto.",
+        detailTitle: "Entrenado con las reglas reales del negocio",
+        detailText: "El Agente de IA solo usa tus precios, políticas y horarios oficiales. Filtra curiosos y pide los datos exactos necesarios para cotizar sin sonar robótico.",
+        tag: "Motor IA + Reglas de Negocio"
+      },
+      {
+        num: "Paso 3 · Consulta en vivo",
+        title: "Revisa tu inventario o agenda",
+        short: "Lee tu Google Sheet o Calendar en tiempo real.",
+        detailTitle: "Nunca inventa disponibilidad ni precios",
+        detailText: "Si hay stock o fecha libre, confirma de inmediato. Si algo está agotado u ocupado, ofrece alternativas disponibles de tu catálogo y guarda al cliente en lista de espera.",
+        tag: "Google Sheets / Calendar"
+      },
+      {
+        num: "Paso 4 · Cierre y control",
+        title: "Registra y alerta al equipo",
+        short: "Guarda el lead ordenado y avisa por WhatsApp o correo.",
+        detailTitle: "Tú solo entras a cerrar o entregar",
+        detailText: "Cada interesado queda guardado en tu hoja de control con nombre, necesidad y estatus, mientras recibes una alerta inmediata para cerrar sin perder seguimiento.",
+        tag: "CRM en Sheets + Alertas"
+      }
+    ];
+
     const GIROS = {
       inmobiliaria: {
-        defaultName: "Altos Inmobiliaria",
+        defaultName: "Grupo Inmobiliario Modelo",
         sub: "Vitrina Inmobiliaria + Agente IA",
-        pill: "Compra, Renta y Terrenos · Atención 24/7",
-        heroTitle: "Propiedades disponibles sin esperar horas por respuesta",
-        heroSub: "Muestra tu inventario con presencia profesional fuera de Instagram y filtra automáticamente operación, zona y presupuesto directo a tu WhatsApp y Google Sheets.",
-        hcFeed: "Prospecto calificado (Compra · $3M–$5M · Zona Norte) registrado en Sheets y asignado a asesor en 4 seg.",
+        pill: "Compra, Renta e Inversión · Atención 24/7",
+        heroTitle: "Propiedades disponibles al instante, sin perder prospectos fuera de horario",
+        heroSub: "Centraliza tu inventario fuera de Instagram y deja que un asistente automático filtre compra, renta, zona y presupuesto las 24 horas directo a tu WhatsApp y Google Sheets.",
+        hpBase: "Inventario en Sheets",
+        tickerEvents: [
+          "Prospecto calificado (Compra · $3M–$5M · Zona Norte) guardado en Sheets en 4 seg.",
+          "Visita pre-agendada en Google Calendar para mañana 5:00 PM con alerta al asesor.",
+          "Propiedad vendida detectada → IA ofreció opción similar disponible y rescató al cliente."
+        ],
         catTitle: "Propiedades destacadas",
-        catSub: "Filtra por tipo de operación y prueba el botón directo a WhatsApp en cualquier tarjeta.",
+        catSub: "Filtra por tipo de operación, busca por palabra clave o abre la ficha completa de cualquier propiedad.",
         filters: ["Todas", "Venta", "Renta", "Terreno"],
         art: "house",
         items: [
-          { cat: "Venta", badge: "En Venta", badgeCls: "tag-emerald", price: "$3,650,000 MXN", title: "Residencia Moderna Fracc. Bosques", loc: "Zona Norte, Tepatitlán", specs: ["3 Recámaras", "2.5 Baños", "175 m²", "Cochera 2 autos"], palette: ["#0f172a","#1e3a5f","#10b981"] },
-          { cat: "Venta", badge: "Preventa", badgeCls: "tag-amber", price: "$2,290,000 MXN", title: "Casa Equipada en Las Aguilillas", loc: "Las Aguilillas, Tepatitlán", specs: ["3 Recámaras", "2 Baños", "132 m²", "Créditos aceptados"], palette: ["#111827","#1e293b","#38bdf8"] },
-          { cat: "Renta", badge: "Renta Mensual", badgeCls: "tag-dark", price: "$15,000 / mes", title: "Local Comercial Avenida Principal", loc: "Zona Centro, Tepatitlán", specs: ["90 m²", "Alto flujo", "Estacionamiento", "Listo para operar"], palette: ["#0c192c","#1d3557","#34d399"] },
-          { cat: "Terreno", badge: "Inversión", badgeCls: "tag-emerald", price: "$1,480,000 MXN", title: "Terreno Residencial Esquina", loc: "Zona Periférico, Tepatitlán", specs: ["220 m²", "Escritura pública", "Servicios ocultos"], palette: ["#101827","#1f2937","#f59e0b"] }
+          { cat: "Venta", badge: "En Venta", badgeCls: "tag-emerald", price: "$3,650,000 MXN", title: "Residencia Moderna Fracc. Bosques", loc: "Zona Norte · Privada con caseta", desc: "Casa de dos niveles con acabados residenciales, cocina integral con granito, patio amplio y recámara principal con vestidor. Lista para escriturar con crédito bancario o contado.", specs: ["3 Recámaras", "2.5 Baños", "175 m²", "Cochera 2 autos"], palette: ["#0f172a","#1e3a5f","#10b981"] },
+          { cat: "Venta", badge: "Preventa", badgeCls: "tag-amber", price: "$2,290,000 MXN", title: "Casa Equipada Residencial Parque", loc: "Zona Poniente · Entrega inmediata", desc: "Diseño funcional con excelente iluminación natural, sala-comedor corrido, área de lavado techada y preparación para aire acondicionado. Acepta Infonavit, Cofinavit y bancarios.", specs: ["3 Recámaras", "2 Baños", "132 m²", "Créditos aceptados"], palette: ["#111827","#1e293b","#38bdf8"] },
+          { cat: "Renta", badge: "Renta Mensual", badgeCls: "tag-dark", price: "$15,500 / mes", title: "Local Comercial Avenida Principal", loc: "Zona Centro · Alto flujo vehicular", desc: "Espacio comercial a pie de calle con frente amplio de cristal, medio baño, bodega trasera y 3 cajones de estacionamiento. Ideal para clínica, oficinas o punto de venta.", specs: ["95 m²", "Alto flujo", "Estacionamiento", "Uso comercial"], palette: ["#0c192c","#1d3557","#34d399"] },
+          { cat: "Terreno", badge: "Inversión", badgeCls: "tag-emerald", price: "$1,480,000 MXN", title: "Terreno Residencial en Esquina", loc: "Zona Periférico · Alta plusvalía", desc: "Terreno plano en esquina con servicios ocultos, calles pavimentadas y escritura pública lista. Ideal para construir residencia o proyecto de inversión.", specs: ["220 m²", "Escritura pública", "Servicios ocultos", "Esquina"], palette: ["#101827","#1f2937","#f59e0b"] }
         ],
         dbTitle: "1. Inventario de propiedades consultado (Google Sheets)",
         dbCols: ["Propiedad", "Zona", "Precio", "Estatus"],
         dbRows: [
           { id: "r1", cells: ["Residencia Bosques", "Norte", "$3.65M", "Disponible"], statusCls: "st-ok" },
-          { id: "r2", cells: ["Casa Aguilillas", "Aguilillas", "$2.29M", "Disponible"], statusCls: "st-ok" },
-          { id: "r3", cells: ["Casa Providencia", "Providencia", "$2.80M", "Vendida"], statusCls: "st-zero" }
+          { id: "r2", cells: ["Casa Parque", "Poniente", "$2.29M", "Disponible"], statusCls: "st-ok" },
+          { id: "r3", cells: ["Casa Providencia", "Centro", "$2.80M", "Vendida"], statusCls: "st-zero" }
         ],
         initialLeads: [
           { time: "8:15 PM", desc: "Luis R. · Compra ($3M–$5M)", st: "Calificado" },
           { time: "9:04 PM", desc: "Sofía M. · Renta Local", st: "Cita agendada" }
         ],
-        welcomeMsg: "¡Hola! Soy el asistente automático de {NEGOCIO}. Puedo consultar propiedades disponibles, precios o agendarte un recorrido 24/7.",
+        welcomeMsg: "¡Hola! Soy el asistente automático de {NEGOCIO}. Puedo mostrarte propiedades disponibles, revisar precios o agendar una visita 24/7.",
         scenarios: [
-          {
-            btn: "¿Tienen casas disponibles arriba de $3M en Zona Norte?",
-            userMsg: "Hola, buenas noches. ¿Tienen casas en venta en Zona Norte de unos 3 a 4 millones?",
-            rowId: "r1",
-            aiMsg: "¡Hola! Revisé nuestro inventario en vivo: tenemos disponible la <strong>Residencia Moderna en Fracc. Bosques</strong> ($3,650,000 MXN · 3 recámaras, 175 m²). ¿Te gustaría agendar visita esta semana o comprarías con crédito o contado?",
-            logDesc: "Interés Residencia Bosques ($3.65M)",
-            logSt: "Lead caliente"
-          },
-          {
-            btn: "¿Qué pasa si preguntan por una casa ya vendida?",
-            userMsg: "Oye, ¿todavía está disponible la Casa Providencia de $2.8M?",
-            rowId: "r3",
-            aiMsg: "Esa propiedad ya aparece como <strong>Vendida</strong> en nuestro sistema. Para no hacerte perder tiempo, tengo una alternativa muy similar disponible hoy: <strong>Casa Equipada en Las Aguilillas</strong> en <strong>$2,290,000 MXN</strong> (3 recámaras). ¿Te mando la ficha y agendamos recorrido?",
-            logDesc: "Alternativa ofrecida (Providencia → Aguilillas)",
-            logSt: "Rescatado"
-          },
-          {
-            btn: "Quiero agendar visita mañana a las 5:00 PM",
-            userMsg: "Sí me interesa la de Aguilillas, ¿podemos verla mañana a las 5 PM?",
-            rowId: "r2",
-            aiMsg: "Listo, dejé pre-agendada tu visita para mañana a las <strong>5:00 PM</strong> en Google Calendar y ya le llegó alerta a nuestro asesor para confirmar ubicación exacta. ¿Me confirmas tu nombre para el registro?",
-            logDesc: "Visita Aguilillas · Mañana 5:00 PM",
-            logSt: "Agendado"
-          }
+          { btn: "¿Tienen casas disponibles arriba de $3M en Zona Norte?", userMsg: "Hola, buenas noches. ¿Tienen casas en venta en Zona Norte de unos 3 a 4 millones?", rowId: "r1", aiMsg: "¡Hola! Revisé nuestro inventario en vivo: tenemos disponible la <strong>Residencia Moderna Fracc. Bosques</strong> en <strong>$3,650,000 MXN</strong> (3 recámaras, 175 m², cochera 2 autos). ¿Buscas comprar con crédito o de contado?", logDesc: "Interés Residencia Bosques ($3.65M)", logSt: "Lead caliente" },
+          { btn: "¿Qué pasa si preguntan por una casa ya vendida?", userMsg: "Oye, ¿todavía está disponible la Casa Providencia de $2.8M?", rowId: "r3", aiMsg: "Esa propiedad ya aparece como <strong>Vendida</strong> en nuestra hoja en vivo. Para no hacerte perder tiempo, tengo una alternativa similar disponible hoy: <strong>Casa Equipada Residencial Parque</strong> en <strong>$2,290,000 MXN</strong>. ¿Te mando ficha y agendamos recorrido?", logDesc: "Vendida → Alternativa ofrecida", logSt: "Rescatado" },
+          { btn: "Quiero agendar visita mañana a las 5:00 PM", userMsg: "Sí me interesa la de Residencial Parque, ¿podemos verla mañana a las 5 PM?", rowId: "r2", aiMsg: "Perfecto, dejé pre-agendada tu visita para mañana a las <strong>5:00 PM</strong> en Google Calendar y ya avisamos al asesor para confirmar punto de encuentro. ¿Me compartes tu nombre para el registro?", logDesc: "Visita Casa Parque · Mañana 5:00 PM", logSt: "Agendado" }
         ],
+        calc: {
+          title: "Estimador rápido de enganche y mensualidad",
+          sub: "Permite que tus compradores filtren su presupuesto en segundos antes de agendar visita.",
+          rangeLabel: "Valor aproximado de la propiedad",
+          min: 1200000, max: 6000000, step: 100000, value: 2500000,
+          formatRange: v => "$" + (v/1000000).toFixed(1) + "M MXN",
+          optLabel: "Esquema de enganche",
+          options: [
+            { label: "10% Enganche", factor: 0.10 },
+            { label: "20% Enganche", factor: 0.20 },
+            { label: "30% Enganche", factor: 0.30 }
+          ],
+          compute: (val, opt) => {
+            const eng = Math.round(val * opt.factor);
+            const fin = val - eng;
+            const mens = Math.round((fin / 1000000) * 10500);
+            return {
+              kicker: "Referencia mensual aproximada (crédito a 20 años)",
+              big: `$${mens.toLocaleString('es-MX')} MXN / mes`,
+              desc: `Con ${opt.label} ($${eng.toLocaleString('es-MX')} MXN) y monto a financiar de $${fin.toLocaleString('es-MX')} MXN. Cifra estimada para perfilar opciones reales.`,
+              waText: `Hola, probé el estimador para una propiedad de $${val.toLocaleString('es-MX')} MXN con ${opt.label} (mensualidad aprox. $${mens.toLocaleString('es-MX')}). ¿Qué opciones tienen disponibles?`
+            };
+          }
+        },
         formTitle: "Filtro automático de compradores y rentas",
-        formDesc: "Captura los 4 datos clave para que ningún asesor pierda tiempo con curiosos sin presupuesto.",
+        formDesc: "Captura los 4 datos clave para que el equipo atienda prospectos perfilados sin perder tiempo.",
         fields: [
           { id: "nombre", label: "Nombre completo", type: "text", placeholder: "Ej. Carlos Méndez" },
           { id: "operacion", label: "Operación", type: "select", options: ["Compra", "Renta", "Inversión / Terreno"] },
-          { id: "zona", label: "Zona de interés", type: "text", placeholder: "Ej. Norte, Centro, Providencia" },
+          { id: "zona", label: "Zona de interés", type: "text", placeholder: "Ej. Norte, Centro, Poniente" },
           { id: "presupuesto", label: "Presupuesto aproximado", type: "select", options: ["$1M – $2M", "$2M – $3.5M", "$3.5M – $5M", "Más de $5M", "Renta mensual"] }
+        ],
+        faqs: [
+          { q: "¿Aceptan créditos Infonavit, Fovissste o bancarios?", a: "Sí, trabajamos con todos los créditos bancarios, Cofinavit, Infonavit y pago de contado. Te ayudamos a validar qué propiedades aplican desde el primer mensaje." },
+          { q: "¿Cómo se actualiza el catálogo cuando una propiedad se vende?", a: "El dueño o asesor cambia una sola celda en su hoja de Google Sheets a 'Vendida' y el asistente deja de ofrecerla de inmediato." },
+          { q: "¿En qué horario se pueden agendar recorridos?", a: "Puedes solicitar tu recorrido las 24 horas por WhatsApp; el sistema aparta horario disponible en Google Calendar y notifica al asesor." }
         ]
       },
 
       eventos: {
-        defaultName: "Terraza Los Altos",
+        defaultName: "Jardín y Salón Modelo",
         sub: "Reservas de Eventos + Agente IA",
-        pill: "Bodas, XV Años y Eventos · Cotización en 30 seg",
-        heroTitle: "Cotiza tu fecha y espacio al instante desde tu celular",
-        heroSub: "Tus clientes ven espacios, capacidad y servicios sin pedir 20 fotos por chat; la IA verifica disponibilidad de fechas y te entrega prospectos listos para apartar.",
-        hcFeed: "Cotización automática (XV Años · 180 personas · Sáb 16 May) guardada en Sheets y enviada a coordinación.",
+        pill: "Bodas, XV Años y Eventos · Cotización al Instante",
+        heroTitle: "Verifica disponibilidad y cotiza tu evento en 30 segundos",
+        heroSub: "Tus clientes revisan espacios, capacidades y paquetes sin pedir 20 fotos por chat; la IA valida fechas libres en tu calendario y agenda recorridos sola.",
+        hpBase: "Calendario de Fechas",
+        tickerEvents: [
+          "Fecha consultada (Sáb 16 Mayo · 200 inv.) → Ocupada; IA ofreció Vie 15 y Sáb 23.",
+          "Recorrido agendado para mañana 4:00 PM en Google Calendar con alerta al dueño.",
+          "Cotización automática de Paquete Completo enviada y registrada en Sheets."
+        ],
         catTitle: "Espacios y paquetes disponibles",
-        catSub: "Filtra por capacidad y revisa qué incluye cada opción.",
+        catSub: "Filtra por formato de evento y abre cualquier ficha para ver todo lo incluido.",
         filters: ["Todos", "Terraza", "Salón", "Todo Incluido"],
         art: "event",
         items: [
-          { cat: "Terraza", badge: "Hasta 120 inv.", badgeCls: "tag-emerald", price: "Desde $9,800 MXN", title: "Terraza Jardín Principal", loc: "Salida a Yahualica, Tepatitlán", specs: ["Área techada", "Cocina equipada", "Estacionamiento", "6 horas"], palette: ["#0b1f1c","#134e4a","#34d399"] },
-          { cat: "Salón", badge: "Hasta 260 inv.", badgeCls: "tag-amber", price: "Desde $18,500 MXN", title: "Salón Hacienda Los Altos", loc: "Periférico, Tepatitlán", specs: ["Mobiliario incluido", "Pista iluminada", "Audio base", "8 horas"], palette: ["#1c1917","#3f2e21","#f59e0b"] },
-          { cat: "Todo Incluido", badge: "Más vendido", badgeCls: "tag-emerald", price: "Desde $32,000 MXN", title: "Paquete Evento Completo", loc: "Tepatitlán de Morelos", specs: ["Banquete", "Meseros", "Mantelería", "Coordinación"], palette: ["#0f172a","#312e81","#38bdf8"] }
+          { cat: "Terraza", badge: "Hasta 120 inv.", badgeCls: "tag-emerald", price: "Desde $9,800 MXN", title: "Terraza Jardín Principal", loc: "Área verde techada · Estacionamiento privado", desc: "Espacio abierto con pérgola iluminada, barra de servicio, cocina equipada para banquete, baños independientes y estacionamiento para 40 vehículos.", specs: ["Hasta 120 personas", "6 horas", "Cocina equipada", "Estacionamiento"], palette: ["#0b1f1c","#134e4a","#34d399"] },
+          { cat: "Salón", badge: "Hasta 260 inv.", badgeCls: "tag-amber", price: "Desde $18,500 MXN", title: "Salón Principal de Eventos", loc: "Climatizado · Pista iluminada", desc: "Salón amplio ideal para bodas, XV años y graduaciones. Incluye mesas, sillas, mantelería base, pista de baile, tarima para música y planta de luz de respaldo.", specs: ["Hasta 260 personas", "8 horas", "Mobiliario incluido", "Pista iluminada"], palette: ["#1c1917","#3f2e21","#f59e0b"] },
+          { cat: "Todo Incluido", badge: "Más solicitado", badgeCls: "tag-emerald", price: "Desde $34,000 MXN", title: "Paquete Evento Llave en Mano", loc: "Salón + Banquete + Coordinación", desc: "Olvídate de coordinar 6 proveedores: incluye renta del salón, banquete a 3 tiempos, meseros, loza, cristalería, iluminación ambiental y coordinador de evento.", specs: ["Banquete 3 tiempos", "Meseros", "Iluminación", "Coordinación"], palette: ["#0f172a","#312e81","#38bdf8"] }
         ],
-        dbTitle: "1. Calendario de fechas consultado (Google Sheets / Calendar)",
-        dbCols: ["Fecha", "Espacio", "Precio Base", "Disponibilidad"],
+        dbTitle: "1. Calendario de fechas consultado (Sheets / Calendar)",
+        dbCols: ["Fecha", "Espacio", "Tarifa Base", "Estado"],
         dbRows: [
-          { id: "r1", cells: ["Sáb 16 Mayo", "Salón Hacienda", "$18,500", "Apartado"], statusCls: "st-zero" },
-          { id: "r2", cells: ["Vie 15 Mayo", "Salón Hacienda", "$16,500", "Disponible"], statusCls: "st-ok" },
+          { id: "r1", cells: ["Sáb 16 Mayo", "Salón Principal", "$18,500", "Apartado"], statusCls: "st-zero" },
+          { id: "r2", cells: ["Vie 15 Mayo", "Salón Principal", "$16,500", "Disponible"], statusCls: "st-ok" },
           { id: "r3", cells: ["Sáb 23 Mayo", "Terraza Jardín", "$9,800", "Disponible"], statusCls: "st-ok" }
         ],
         initialLeads: [
           { time: "7:40 PM", desc: "Andrea G. · Boda 200 inv.", st: "Cotizado" },
           { time: "8:55 PM", desc: "Marco P. · Bautizo 90 inv.", st: "Visita agendada" }
         ],
-        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Dime tu fecha tentativa y número de invitados y reviso disponibilidad al instante.",
+        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Dime tu fecha tentativa y número aproximado de invitados para revisar disponibilidad al instante.",
         scenarios: [
-          {
-            btn: "¿Tienen libre el sábado 16 de mayo? (Fecha ocupada)",
-            userMsg: "Hola, ¿tienen disponible el Salón Hacienda para el sábado 16 de mayo para 200 personas?",
-            rowId: "r1",
-            aiMsg: "Revisé nuestro calendario en vivo: el <strong>sábado 16 de mayo</strong> ya está apartado. Sin embargo, tenemos disponible el <strong>viernes 15 de mayo</strong> ($16,500 MXN) o el <strong>sábado 23 de mayo</strong>. ¿Te gustaría apartar una visita para conocer el lugar?",
-            logDesc: "16 Mayo ocupado → Ofrecido 15/23 Mayo",
-            logSt: "En seguimiento"
-          },
-          {
-            btn: "¿Cuánto sale la Terraza el sábado 23 de mayo?",
-            userMsg: "¿Y la Terraza Jardín para el sábado 23 de mayo sí está libre? Seríamos unos 100.",
-            rowId: "r3",
-            aiMsg: "¡Sí! El <strong>sábado 23 de mayo</strong> está <strong>Disponible</strong> en Terraza Jardín (capacidad 120 personas) desde <strong>$9,800 MXN</strong> por 6 horas con cocina y estacionamiento. ¿Te aparto cita para recorrido sin compromiso?",
-            logDesc: "Terraza 23 Mayo · 100 inv.",
-            logSt: "Lead caliente"
-          },
-          {
-            btn: "Sí, quiero pasar a ver el lugar mañana",
-            userMsg: "Sí, me gustaría pasar mañana a las 4:00 PM a conocer la terraza.",
-            rowId: "r3",
-            aiMsg: "Perfecto, cita registrada para mañana a las <strong>4:00 PM</strong> en Google Calendar y ya avisamos a administración. Te mando la ubicación por aquí en cuanto confirmes tu nombre.",
-            logDesc: "Recorrido Terraza · Mañana 4:00 PM",
-            logSt: "Agendado"
-          }
+          { btn: "¿Tienen libre el sábado 16 de mayo? (Fecha ocupada)", userMsg: "Hola, ¿tienen disponible el Salón Principal para el sábado 16 de mayo para 200 personas?", rowId: "r1", aiMsg: "Revisé nuestro calendario en vivo: el <strong>sábado 16 de mayo</strong> ya está apartado. Sin embargo, tenemos disponible el <strong>viernes 15 de mayo</strong> ($16,500 MXN) o el <strong>sábado 23 de mayo</strong>. ¿Te gustaría agendar recorrido sin compromiso?", logDesc: "16 Mayo ocupado → Ofrecido 15/23 Mayo", logSt: "Rescatado" },
+          { btn: "¿Cuánto sale la Terraza el sábado 23 de mayo?", userMsg: "¿Y la Terraza Jardín el sábado 23 de mayo sí está libre para 100 personas?", rowId: "r3", aiMsg: "¡Sí! El <strong>sábado 23 de mayo</strong> está <strong>Disponible</strong> en Terraza Jardín (hasta 120 inv.) desde <strong>$9,800 MXN</strong> por 6 horas con cocina y estacionamiento. ¿Te aparto cita para conocerla?", logDesc: "Terraza 23 Mayo · 100 inv.", logSt: "Lead caliente" },
+          { btn: "Quiero agendar recorrido mañana a las 4:00 PM", userMsg: "Sí, me gustaría pasar mañana a las 4 PM a ver el lugar.", rowId: "r3", aiMsg: "Listo, cita registrada para mañana <strong>4:00 PM</strong> en Google Calendar y ya notificamos a coordinación. ¿Me compartes tu nombre para confirmar el registro?", logDesc: "Recorrido · Mañana 4:00 PM", logSt: "Agendado" }
         ],
+        calc: {
+          title: "Estimador rápido de presupuesto para tu evento",
+          sub: "Ajusta número de invitados y paquete para conocer una referencia inmediata.",
+          rangeLabel: "Número aproximado de invitados",
+          min: 50, max: 300, step: 10, value: 120,
+          formatRange: v => `${v} invitados`,
+          optLabel: "Tipo de paquete",
+          options: [
+            { label: "Solo Renta Espacio", base: 9800, perGuest: 0 },
+            { label: "Espacio + Mobiliario", base: 14500, perGuest: 45 },
+            { label: "Todo Incluido (Banquete)", base: 16000, perGuest: 240 }
+          ],
+          compute: (val, opt) => {
+            const total = opt.base + (val * opt.perGuest);
+            const anticipo = Math.round(total * 0.30);
+            return {
+              kicker: "Presupuesto estimado de referencia",
+              big: `$${total.toLocaleString('es-MX')} MXN`,
+              desc: `Cálculo para ${val} personas en modalidad "${opt.label}". Apartado habitual con el 30% ($${anticipo.toLocaleString('es-MX')} MXN).`,
+              waText: `Hola, coticé en el estimador un evento para ${val} invitados (${opt.label}, ref. $${total.toLocaleString('es-MX')} MXN). ¿Podemos revisar fechas disponibles?`
+            };
+          }
+        },
         formTitle: "Verificador rápido de fecha y cotización",
         formDesc: "Evita 15 mensajes de ida y vuelta: captura tipo de evento, fecha e invitados desde el primer contacto.",
         fields: [
           { id: "nombre", label: "Tu nombre", type: "text", placeholder: "Ej. Andrea Gómez" },
-          { id: "evento", label: "Tipo de evento", type: "select", options: ["Boda / XV Años", "Cumpleaños / Familiar", "Bautizo / Comida", "Empresarial"] },
+          { id: "evento", label: "Tipo de evento", type: "select", options: ["Boda / XV Años", "Cumpleaños / Familiar", "Bautizo / Primera Comunión", "Evento Empresarial"] },
           { id: "fecha", label: "Fecha tentativa", type: "date", placeholder: "" },
           { id: "invitados", label: "Número aprox. de invitados", type: "select", options: ["Menos de 80", "80 a 150", "150 a 250", "Más de 250"] }
+        ],
+        faqs: [
+          { q: "¿Con cuánto se aparta una fecha?", a: "Las fechas se bloquean en calendario con el 30% de anticipo y el resto se liquida 7 días antes del evento." },
+          { q: "¿Se pueden contratar horas extra?", a: "Sí, cada hora adicional se cotiza con tarifa fija transparente antes de iniciar el evento." },
+          { q: "¿Puedo llevar mi propia música o banquete?", a: "En modalidad de solo renta puedes elegir libremente a tus proveedores; en paquete Todo Incluido nosotros coordinamos todo." }
         ]
       },
 
       tienda: {
-        defaultName: "Ferretería y Refacciones Pro",
+        defaultName: "Comercializadora y Tienda Pro",
         sub: "Catálogo + Agente IA con Inventario",
-        pill: "Stock en Tiempo Real · Pedidos y Apartados 24/7",
-        heroTitle: "Atiende cotizaciones y revisa inventario en automático 24/7",
-        heroSub: "Conecta tu hoja de precios y existencias a un Agente de IA que nunca inventa stock, ofrece alternativas cuando algo se agota y registra apartados al instante.",
-        hcFeed: "Producto agotado detectado (0 pzas) → IA ofreció modelo sustituto en stock y cerró apartado #104 ($2,490).",
-        catTitle: "Catálogo con indicador de existencias",
-        catSub: "Actualizable desde un Google Sheet normal. Ideal para ferreterías, refaccionarias, tiendas y distribuidoras.",
+        pill: "Existencias en Tiempo Real · Pedidos y Apartados 24/7",
+        heroTitle: "Consulta inventario, responde precios y salva ventas agotadas 24/7",
+        heroSub: "Conecta tu hoja de precios y stock a un Agente de IA que nunca inventa existencias, recomienda productos sustitutos cuando algo llega a 0 piezas y registra apartados solo.",
+        hpBase: "Inventario en Vivo",
+        tickerEvents: [
+          "Stock en 0 detectado (Taladro 20V) → IA ofreció sustituto disponible y cerró apartado #104.",
+          "Cotización de mayoreo (15 piezas) registrada en Sheets con alerta inmediata a mostrador.",
+          "Cliente preguntó a las 10:15 PM → Precio y ubicación enviados en 2 segundos."
+        ],
+        catTitle: "Catálogo conectado a existencias",
+        catSub: "Actualizable desde un Google Sheet normal. Ideal para ferreterías, refaccionarias, tiendas, distribuidoras y comercio local.",
         filters: ["Todos", "En Stock", "Agotado", "Oferta"],
         art: "store",
         items: [
-          { cat: "Agotado", badge: "Agotado (0 pzas)", badgeCls: "tag-red", price: "$1,950 MXN", title: "Taladro Percutor 20V Estándar", loc: "SKU: TP-20V · Resurtido próximo", specs: ["0 en tienda", "IA ofrece sustituto", "Lista de espera"], palette: ["#2a1215","#1e293b","#f59e0b"] },
-          { cat: "En Stock", badge: "Disponible (4 pzas)", badgeCls: "tag-emerald", price: "$2,490 MXN", title: "Taladro Pro 20V Brushless", loc: "SKU: TP-PRO · Entrega inmediata", specs: ["4 en tienda", "2 baterías", "Garantía 1 año"], palette: ["#0b1526","#1e3a5f","#10b981"] },
-          { cat: "Oferta", badge: "Disponible (11 pzas)", badgeCls: "tag-amber", price: "$1,280 MXN", title: "Kit Llaves y Dados 46 Pzas Cromo", loc: "SKU: KD-46 · Envío local hoy", specs: ["11 en tienda", "Acero Cr-V", "Estuche rígido"], palette: ["#111827","#1f2937","#38bdf8"] }
+          { cat: "Agotado", badge: "Agotado (0 pzas)", badgeCls: "tag-red", price: "$1,950 MXN", title: "Taladro Percutor 20V Estándar", loc: "SKU: TP-20V · Resurtido próximo", desc: "Modelo de entrada para uso doméstico y taller ligero. Actualmente sin existencias en piso; el Agente IA ofrece automáticamente el modelo sustituto disponible o anota al cliente en lista de espera.", specs: ["0 en tienda", "IA ofrece sustituto", "Lista de espera"], palette: ["#2a1215","#1e293b","#f59e0b"] },
+          { cat: "En Stock", badge: "Disponible (4 pzas)", badgeCls: "tag-emerald", price: "$2,490 MXN", title: "Taladro Pro 20V Brushless", loc: "SKU: TP-PRO · Entrega inmediata", desc: "Motor sin carbones de alto torque, incluye 2 baterías de litio, cargador rápido y maletín rígido. Garantía directa de 1 año en mostrador.", specs: ["4 en tienda", "2 baterías", "Motor Brushless", "Garantía 1 año"], palette: ["#0b1526","#1e3a5f","#10b981"] },
+          { cat: "Oferta", badge: "Disponible (11 pzas)", badgeCls: "tag-amber", price: "$1,280 MXN", title: "Kit Llaves y Dados 46 Pzas Cr-V", loc: "SKU: KD-46 · Envío local hoy", desc: "Juego completo en acero al cromo-vanadio con matraca reversible, extensiones y puntas milimétricas en estuche de alto impacto.", specs: ["11 en tienda", "Acero Cr-V", "Estuche rígido", "Precio especial"], palette: ["#111827","#1f2937","#38bdf8"] },
+          { cat: "En Stock", badge: "Disponible (7 pzas)", badgeCls: "tag-emerald", price: "$3,150 MXN", title: "Compresor Portátil 25L 2.5 HP", loc: "SKU: CP-25L · Entrega hoy", desc: "Ideal para taller, pintura y mantenimiento. Incluye regulador de presión, doble manómetro y ruedas de traslado.", specs: ["7 en tienda", "2.5 HP", "25 Litros", "Envío disponible"], palette: ["#091a24","#163547","#34d399"] }
         ],
         dbTitle: "1. Inventario en vivo consultado por la IA (Google Sheets)",
         dbCols: ["Producto", "Stock", "Precio", "Estado"],
@@ -1328,60 +1295,73 @@
         ],
         initialLeads: [
           { time: "8:10 PM", desc: "Jorge T. · Kit Dados 46 pzas", st: "Apartado" },
-          { time: "9:12 PM", desc: "Taller López · Cotización mayoreo", st: "Enviado a ventas" }
+          { time: "9:12 PM", desc: "Taller Central · Cotización", st: "Enviado a ventas" }
         ],
-        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Pregúntame por cualquier producto y reviso existencias y precio en tiempo real.",
+        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Pregúntame por cualquier producto y reviso existencias y precio real en segundos.",
         scenarios: [
-          {
-            btn: "¿Tienen el Taladro Percutor 20V? (Producto agotado)",
-            userMsg: "Buenas noches, ¿tienen disponible el Taladro Percutor 20V y cuánto cuesta?",
-            rowId: "r1",
-            aiMsg: "Revisé nuestro inventario en vivo: el <strong>Taladro Percutor 20V</strong> está agotado hoy (<strong>0 pzas</strong>).<br><br>Como alternativa inmediata tengo disponible el <strong>Taladro Pro 20V Brushless</strong> en <strong>$2,490 MXN</strong> (4 en tienda, 2 baterías). ¿Te lo aparto para mañana o te anoto en lista de espera del primero?",
-            logDesc: "Agotado TP-20V → Ofrecido Pro Brushless",
-            logSt: "Alternativa enviada"
-          },
-          {
-            btn: "Apártame el Pro Brushless para mañana a las 11 AM",
-            userMsg: "Apártame el Pro Brushless, paso mañana a las 11 AM a recogerlo.",
-            rowId: "r2",
-            aiMsg: "¡Listo! Apartado registrado con folio <strong>#104</strong> para mañana <strong>11:00 AM</strong> ($2,490 MXN). Ya le llegó notificación al mostrador para tenerlo separado a tu nombre.",
-            logDesc: "Apartado #104 · Pro Brushless ($2,490)",
-            logSt: "Venta salvada"
-          },
-          {
-            btn: "¿Cuánto cuesta el Kit de Dados 46 piezas?",
-            userMsg: "¿Y el Kit de Dados de 46 piezas sí tienen en existencia?",
-            rowId: "r3",
-            aiMsg: "Sí, tenemos <strong>11 piezas disponibles</strong> en <strong>$1,280 MXN</strong> con estuche rígido. ¿Deseas agregarlo a tu pedido o recogerlo directo en sucursal?",
-            logDesc: "Consulta Kit Dados ($1,280)",
-            logSt: "Cotizado"
-          }
+          { btn: "¿Tienen el Taladro Percutor 20V? (Producto agotado)", userMsg: "Buenas noches, ¿tienen disponible el Taladro Percutor 20V y cuánto cuesta?", rowId: "r1", aiMsg: "Revisé nuestro inventario en vivo: el <strong>Taladro Percutor 20V</strong> está agotado hoy (<strong>0 pzas</strong>).<br><br>Como alternativa inmediata tengo disponible el <strong>Taladro Pro 20V Brushless</strong> en <strong>$2,490 MXN</strong> (4 en tienda, 2 baterías). ¿Te lo aparto para mañana o te registro en lista de espera del primero?", logDesc: "Agotado TP-20V → Sustituto ofrecido", logSt: "Alternativa enviada" },
+          { btn: "Apártame el Pro Brushless para mañana a las 11 AM", userMsg: "Apártame el Pro Brushless, paso mañana a las 11 AM a recogerlo.", rowId: "r2", aiMsg: "¡Listo! Apartado registrado con folio <strong>#104</strong> para mañana <strong>11:00 AM</strong> ($2,490 MXN). Ya le llegó alerta al mostrador para tenerlo separado a tu nombre.", logDesc: "Apartado #104 · Pro Brushless ($2,490)", logSt: "Venta salvada" },
+          { btn: "¿Tienen disponible el Kit de Dados 46 piezas?", userMsg: "¿Y el Kit de Dados de 46 piezas sí tienen en existencia?", rowId: "r3", aiMsg: "Sí, tenemos <strong>11 piezas disponibles</strong> en <strong>$1,280 MXN</strong> con estuche rígido. ¿Deseas pasar a tienda o cotizar envío local?", logDesc: "Consulta Kit Dados ($1,280)", logSt: "Cotizado" }
         ],
+        calc: {
+          title: "Cotizador rápido de pedido y descuento por volumen",
+          sub: "Ideal para que clientes frecuentes o mayoristas calculen su pedido al instante.",
+          rangeLabel: "Cantidad de piezas / unidades",
+          min: 1, max: 30, step: 1, value: 5,
+          formatRange: v => `${v} ${v == 1 ? 'pieza' : 'piezas'}`,
+          optLabel: "Línea de producto base",
+          options: [
+            { label: "Kit Dados ($1,280)", price: 1280 },
+            { label: "Taladro Pro ($2,490)", price: 2490 },
+            { label: "Compresor 25L ($3,150)", price: 3150 }
+          ],
+          compute: (val, opt) => {
+            const disc = val >= 15 ? 0.12 : (val >= 6 ? 0.06 : 0);
+            const sub = val * opt.price;
+            const total = Math.round(sub * (1 - disc));
+            return {
+              kicker: disc > 0 ? `Incluye ${Math.round(disc*100)}% de descuento por volumen` : "Precio de mostrador (descuento a partir de 6 pzas)",
+              big: `$${total.toLocaleString('es-MX')} MXN`,
+              desc: `${val}x ${opt.label}${disc > 0 ? ` — Ahorras $${(sub - total).toLocaleString('es-MX')} MXN.` : '.'} Existencia sujeta a confirmación en vivo.`,
+              waText: `Hola, calculé un pedido de ${val} piezas de ${opt.label} (total estimado $${total.toLocaleString('es-MX')} MXN). ¿Me confirman existencia?`
+            };
+          }
+        },
         formTitle: "Pedido rápido o consulta de inventario",
         formDesc: "Tus clientes dejan qué buscan y cantidad; llega ordenado a WhatsApp y a tu hoja de pedidos.",
         fields: [
-          { id: "nombre", label: "Nombre o taller", type: "text", placeholder: "Ej. Juan Pérez" },
-          { id: "producto", label: "Producto o refacción", type: "text", placeholder: "Ej. Taladro Pro 20V / Kit Dados" },
-          { id: "entrega", label: "Modalidad", type: "select", options: ["Recoger en tienda", "Envío local", "Cotización mayoreo"] },
+          { id: "nombre", label: "Nombre o empresa", type: "text", placeholder: "Ej. Juan Pérez" },
+          { id: "producto", label: "Producto o código", type: "text", placeholder: "Ej. Taladro Pro 20V / Kit Dados" },
+          { id: "entrega", label: "Modalidad", type: "select", options: ["Recoger en mostrador", "Envío local", "Cotización mayoreo"] },
           { id: "urgencia", label: "¿Para cuándo lo ocupa?", type: "select", options: ["Hoy mismo", "Mañana", "Esta semana"] }
+        ],
+        faqs: [
+          { q: "¿Qué hace la IA cuando un producto llega a cero en inventario?", a: "Nunca promete algo que no existe: avisa que está agotado, revisa productos similares con stock disponible y anota al cliente en una lista de espera automática." },
+          { q: "¿Es difícil actualizar precios o existencias?", a: "No. Se actualiza directo en una hoja normal de Google Sheets desde computadora o celular y la IA lee los cambios al instante." },
+          { q: "¿Se puede conectar a un sistema de punto de venta existente?", a: "En el paquete estándar funciona sobre Google Sheets para arrancar rápido y sin costos extra; si el negocio usa un ERP/POS con API, se puede integrar como desarrollo a medida." }
         ]
       },
 
       clinica: {
-        defaultName: "Clínica Dental Altos",
+        defaultName: "Clínica Integral Modelo",
         sub: "Citas Automáticas + Agente IA 24/7",
-        pill: "Agenda Inteligente · Cero Pacientes Sin Responder",
-        heroTitle: "Agenda citas y responde costos frecuentes sin saturar recepción",
-        heroSub: "Tus pacientes ven tratamientos, horarios y ubicación desde su celular, y la IA agenda directo en Google Calendar incluso de noche o en domingo.",
-        hcFeed: "Paciente agendado automáticamente (Limpieza + Valoración · Jue 4:30 PM) en Google Calendar con recordatorio.",
-        catTitle: "Servicios y valoraciones",
-        catSub: "Precios transparentes y botón directo para apartar horario.",
+        pill: "Agenda Inteligente · Cero Pacientes Sin Respuesta",
+        heroTitle: "Agenda citas y resuelve costos frecuentes sin saturar recepción",
+        heroSub: "Tus pacientes consultan tratamientos y horarios desde su celular, mientras la IA agenda directo en Google Calendar incluso de noche o en domingo.",
+        hpBase: "Google Calendar",
+        tickerEvents: [
+          "Paciente agendado (Valoración + Limpieza · Mañana 4:30 PM) directo en Calendar.",
+          "Horario 10:00 AM ocupado → IA ofreció 4:30 PM y Sáb 11:00 AM automáticamente.",
+          "Recordatorio automático programado 2 horas antes para reducir inasistencias."
+        ],
+        catTitle: "Tratamientos y valoraciones",
+        catSub: "Filtra por área, consulta qué incluye cada cita y agenda en 1 clic.",
         filters: ["Todos", "Preventivo", "Estética", "Especialidad"],
         art: "clinic",
         items: [
-          { cat: "Preventivo", badge: "45 min", badgeCls: "tag-emerald", price: "$650 MXN", title: "Valoración + Limpieza Ultrasónica", loc: "Citas Lunes a Sábado", specs: ["Diagnóstico digital", "Sin dolor", "Recordatorio WA"], palette: ["#071c26","#0f3b4c","#10b981"] },
-          { cat: "Estética", badge: "1 sesión", badgeCls: "tag-amber", price: "$2,800 MXN", title: "Blanqueamiento Clínico LED", loc: "Resultados desde la primera cita", specs: ["Evaluación previa", "Protección encías", "Seguimiento"], palette: ["#0f172a","#1e293b","#38bdf8"] },
-          { cat: "Especialidad", badge: "Plan mensual", badgeCls: "tag-dark", price: "Valoración $350", title: "Ortodoncia y Alineadores", loc: "Especialista certificado", specs: ["Plan de pagos", "Estudio previo", "Control mensual"], palette: ["#111827","#1e3a5f","#34d399"] }
+          { cat: "Preventivo", badge: "45 min", badgeCls: "tag-emerald", price: "$650 MXN", title: "Valoración + Limpieza Ultrasónica", loc: "Lunes a Sábado · Atención sin espera", desc: "Incluye revisión completa, limpieza ultrasónica indolora, pulido dental y plan de cuidado personalizado.", specs: ["Diagnóstico", "Ultrasonido", "Recordatorio WA", "45 minutos"], palette: ["#071c26","#0f3b4c","#10b981"] },
+          { cat: "Estética", badge: "1 sesión", badgeCls: "tag-amber", price: "$2,800 MXN", title: "Blanqueamiento Clínico LED", loc: "Resultados desde la primera sesión", desc: "Procedimiento supervisado por especialista con gel desensibilizante y protección gingival completa.", specs: ["Evaluación previa", "Luz LED fría", "Sin sensibilidad", "Seguimiento"], palette: ["#0f172a","#1e293b","#38bdf8"] },
+          { cat: "Especialidad", badge: "Plan mensual", badgeCls: "tag-dark", price: "Valoración $350", title: "Ortodoncia y Alineadores", loc: "Especialista certificado", desc: "Estudio diagnóstico inicial, explicación de tiempos estimados y planes cómodos de mensualidad sin intereses.", specs: ["Plan de pagos", "Estudio previo", "Control mensual", "Alineadores"], palette: ["#111827","#1e3a5f","#34d399"] }
         ],
         dbTitle: "1. Agenda de horarios consultada (Google Calendar)",
         dbCols: ["Horario", "Especialista", "Servicio", "Estado"],
@@ -1394,61 +1374,161 @@
           { time: "8:05 PM", desc: "Elena V. · Limpieza ($650)", st: "Confirmada" },
           { time: "9:20 PM", desc: "Raúl S. · Valoración Ortodoncia", st: "En Calendar" }
         ],
-        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Te ayudo con costos de servicios, ubicación o a agendar tu cita en menos de 1 minuto.",
+        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Te ayudo con costos de servicios, ubicación o a apartar tu cita en menos de 1 minuto.",
         scenarios: [
-          {
-            btn: "¿Tienen cita mañana a las 10:00 AM? (Horario ocupado)",
-            userMsg: "Hola, ¿tienen espacio mañana a las 10 AM para una limpieza dental?",
-            rowId: "r1",
-            aiMsg: "Mañana a las <strong>10:00 AM</strong> ya está ocupado en agenda. Tengo disponibles estos horarios cercanos:<br>• <strong>Mañana 4:30 PM</strong><br>• <strong>Sábado 11:00 AM</strong><br>El costo de Valoración + Limpieza es de <strong>$650 MXN</strong>. ¿Cuál te aparto?",
-            logDesc: "10:00 AM ocupado → Ofrecido 4:30 PM / Sáb",
-            logSt: "Esperando elección"
-          },
-          {
-            btn: "Apártame mañana a las 4:30 PM por favor",
-            userMsg: "A las 4:30 PM mañana me queda perfecto.",
-            rowId: "r2",
-            aiMsg: "¡Cita confirmada para mañana <strong>4:30 PM</strong> con la Dra. Morales! Ya quedó registrada en Google Calendar y te enviaremos un recordatorio automático 2 horas antes.",
-            logDesc: "Limpieza · Mañana 4:30 PM",
-            logSt: "Agendado"
-          },
-          {
-            btn: "¿Cuánto sale la valoración de ortodoncia?",
-            userMsg: "¿En cuánto está la consulta de valoración para brackets?",
-            rowId: "r3",
-            aiMsg: "La valoración de ortodoncia tiene un costo de <strong>$350 MXN</strong> e incluye plan de tratamiento y opciones de mensualidad. Tengo espacio este <strong>sábado a las 11:00 AM</strong>, ¿te la aparto?",
-            logDesc: "Consulta Ortodoncia ($350)",
-            logSt: "Cotizado"
-          }
+          { btn: "¿Tienen cita mañana a las 10:00 AM? (Horario ocupado)", userMsg: "Hola, ¿tienen espacio mañana a las 10 AM para una limpieza dental?", rowId: "r1", aiMsg: "Mañana a las <strong>10:00 AM</strong> ya está ocupado en agenda. Tengo disponibles estos espacios cercanos:<br>• <strong>Mañana 4:30 PM</strong><br>• <strong>Sábado 11:00 AM</strong><br>La Valoración + Limpieza cuesta <strong>$650 MXN</strong>. ¿Cuál te aparto?", logDesc: "10:00 AM ocupado → Ofrecido 4:30 PM", logSt: "Esperando elección" },
+          { btn: "Apártame mañana a las 4:30 PM por favor", userMsg: "A las 4:30 PM mañana me queda perfecto.", rowId: "r2", aiMsg: "¡Cita confirmada para mañana <strong>4:30 PM</strong> con la Dra. Morales! Quedó registrada en Google Calendar y te enviaremos recordatorio automático 2 horas antes.", logDesc: "Limpieza · Mañana 4:30 PM", logSt: "Agendado" },
+          { btn: "¿Cuánto sale la valoración de ortodoncia?", userMsg: "¿En cuánto está la consulta de valoración para brackets?", rowId: "r3", aiMsg: "La valoración de ortodoncia tiene un costo de <strong>$350 MXN</strong> e incluye plan de tratamiento y opciones de pago. Tengo espacio este <strong>sábado a las 11:00 AM</strong>, ¿te la aparto?", logDesc: "Consulta Ortodoncia ($350)", logSt: "Cotizado" }
         ],
+        calc: {
+          title: "Estimador de plan de tratamiento",
+          sub: "Orienta al paciente sobre su inversión y mensualidades antes de acudir a consulta.",
+          rangeLabel: "Plazo de pagos mensuales (meses)",
+          min: 3, max: 18, step: 3, value: 12,
+          formatRange: v => `${v} meses`,
+          optLabel: "Tratamiento de referencia",
+          options: [
+            { label: "Ortodoncia Tradicional ($14,400)", total: 14400 },
+            { label: "Ortodoncia Estética ($19,800)", total: 19800 },
+            { label: "Alineadores ($28,800)", total: 28800 }
+          ],
+          compute: (val, opt) => {
+            const mens = Math.round(opt.total / val);
+            return {
+              kicker: "Mensualidad estimada sin sorpresas",
+              big: `$${mens.toLocaleString('es-MX')} MXN / mes`,
+              desc: `Referencia basada en ${opt.label} diferido a ${val} meses. Sujeto a valoración clínica inicial ($350 MXN).`,
+              waText: `Hola, revisé la referencia de ${opt.label} a ${val} meses (aprox. $${mens.toLocaleString('es-MX')}/mes) y me gustaría agendar valoración.`
+            };
+          }
+        },
         formTitle: "Solicitar cita o valoración rápida",
-        formDesc: "Tus pacientes eligen servicio y horario preferido y recepción recibe la solicitud lista para confirmar.",
+        formDesc: "Tus pacientes eligen servicio y turno preferido; recepción recibe todo listo para confirmar.",
         fields: [
           { id: "nombre", label: "Nombre del paciente", type: "text", placeholder: "Ej. Elena Vargas" },
-          { id: "servicio", label: "Servicio de interés", type: "select", options: ["Valoración + Limpieza ($650)", "Blanqueamiento LED", "Ortodoncia / Brackets", "Urgencia / Dolor"] },
+          { id: "servicio", label: "Servicio de interés", type: "select", options: ["Valoración + Limpieza ($650)", "Blanqueamiento LED", "Ortodoncia / Alineadores", "Urgencia"] },
           { id: "turno", label: "Horario preferido", type: "select", options: ["Mañana (9 AM – 1 PM)", "Tarde (4 PM – 8 PM)", "Sábado"] },
           { id: "primera", label: "¿Primera vez?", type: "select", options: ["Sí, paciente nuevo", "Ya soy paciente"] }
+        ],
+        faqs: [
+          { q: "¿El sistema evita que se empalmen citas?", a: "Sí, el Agente IA lee los bloques ocupados de Google Calendar antes de ofrecer horarios libres." },
+          { q: "¿Pueden reagendar pacientes sin llamar?", a: "Sí, pueden solicitar cambio por WhatsApp y el equipo recibe la alerta con el nuevo horario sugerido." },
+          { q: "¿Se pueden enviar recordatorios para evitar inasistencias?", a: "Sí, se configuran recordatorios automáticos previos a cada cita agendada." }
+        ]
+      },
+
+      taller: {
+        defaultName: "Taller y Servicios Técnicos Pro",
+        sub: "Pre-Cotización + Citas Automáticas",
+        pill: "Mantenimiento, Reparación y Proyectos · Respuesta Rápida",
+        heroTitle: "Recibe solicitudes ordenadas y agenda trabajos sin soltar la herramienta",
+        heroSub: "Ideal para talleres automotrices, herrerías, mantenimiento industrial o instalaciones: el sistema recaba datos, fotos y medidas mientras tú trabajas.",
+        hpBase: "Orden de Trabajo (Sheets)",
+        tickerEvents: [
+          "Nueva orden #218 (Afinación Mayor · Pick-up V8) registrada con cita para mañana 9:00 AM.",
+          "Pre-cotización de estructura metálica enviada con medidas y ubicación del cliente.",
+          "Cliente avisado automáticamente cuando su unidad quedó lista para entrega."
+        ],
+        catTitle: "Servicios principales",
+        catSub: "Filtra por tipo de trabajo y abre la ficha para ver alcances y tiempos estimados.",
+        filters: ["Todos", "Preventivo", "Correctivo", "Proyecto"],
+        art: "taller",
+        items: [
+          { cat: "Preventivo", badge: "Mismo día", badgeCls: "tag-emerald", price: "Desde $1,450 MXN", title: "Servicio de Mantenimiento Mayor", loc: "Cita programada · Refacciones OEM", desc: "Cambio de aceite sintético, filtros, inspección de frenos, escaneo electrónico y revisión de 25 puntos de seguridad con reporte escrito.", specs: ["Entrega mismo día", "Escaneo incluido", "Garantía escrita", "Cita previa"], palette: ["#0f172a","#1e293b","#10b981"] },
+          { cat: "Correctivo", badge: "Diagnóstico", badgeCls: "tag-amber", price: "$450 MXN", title: "Diagnóstico Especializado y Presupuesto", loc: "Bonificable al autorizar trabajo", desc: "Revisión técnica a fondo de falla mecánica, eléctrica o estructural con presupuesto desglosado antes de tocar o comprar piezas.", specs: ["Sin sorpresas", "Presupuesto claro", "Bonificable", "Reporte WA"], palette: ["#111827","#334155","#f59e0b"] },
+          { cat: "Proyecto", badge: "A medida", badgeCls: "tag-dark", price: "Cotización rápida", title: "Fabricación e Instalación a Medida", loc: "Estructuras, portones y proyectos", desc: "Levantamiento de medidas, fabricación en taller con materiales calibrados, pintura anticorrosiva e instalación limpia en sitio.", specs: ["Medidas exactas", "Material calibrado", "Instalación", "50% anticipo"], palette: ["#0c192c","#1d3557","#38bdf8"] }
+        ],
+        dbTitle: "1. Capacidad de taller y tarifas base (Google Sheets)",
+        dbCols: ["Servicio / Bahía", "Tiempo", "Tarifa Base", "Cupo Hoy"],
+        dbRows: [
+          { id: "r1", cells: ["Servicio Mayor", "3 horas", "$1,450", "Lleno hoy"], statusCls: "st-zero" },
+          { id: "r2", cells: ["Servicio Mayor (Mañana)", "3 horas", "$1,450", "Disponible"], statusCls: "st-ok" },
+          { id: "r3", cells: ["Diagnóstico Express", "45 min", "$450", "Disponible"], statusCls: "st-ok" }
+        ],
+        initialLeads: [
+          { time: "7:50 PM", desc: "Roberto D. · Servicio Mayor", st: "Cita mañana" },
+          { time: "8:45 PM", desc: "Ing. Morales · Cotización portón", st: "Con medidas" }
+        ],
+        welcomeMsg: "¡Hola! Soy el asistente de {NEGOCIO}. Dime qué vehículo, equipo o proyecto necesitas atender y te doy tarifa base y horario disponible.",
+        scenarios: [
+          { btn: "¿Tienen espacio hoy para servicio mayor? (Cupo lleno)", userMsg: "Hola, ¿alcanzan a recibir mi camioneta hoy para afinación mayor?", rowId: "r1", aiMsg: "Para hoy nuestras bahías de servicio mayor ya están completas. Tengo espacio confirmado para <strong>mañana a las 9:00 AM</strong> (desde <strong>$1,450 MXN</strong>, entrega el mismo día). ¿Te aparto ese lugar?", logDesc: "Cupo lleno hoy → Ofrecido mañana 9 AM", logSt: "En seguimiento" },
+          { btn: "Sí, apártame mañana a las 9:00 AM", userMsg: "Va, apártame mañana a las 9 AM por favor.", rowId: "r2", aiMsg: "¡Listo! Orden pre-registrada para mañana <strong>9:00 AM</strong>. Solo respóndeme año/modelo del vehículo para tener listos los filtros y entregarte puntual.", logDesc: "Orden Servicio · Mañana 9:00 AM", logSt: "Agendado" },
+          { btn: "¿Cuánto cuesta un diagnóstico rápido?", userMsg: "¿En cuánto sale el puro diagnóstico de falla?", rowId: "r3", aiMsg: "El diagnóstico especializado cuesta <strong>$450 MXN</strong> (toma aprox. 45 min) y se te bonifica si autorizas la reparación. Tenemos espacio disponible hoy mismo, ¿te agendamos?", logDesc: "Consulta Diagnóstico ($450)", logSt: "Cotizado" }
+        ],
+        calc: {
+          title: "Estimador rápido de servicio o proyecto",
+          sub: "Filtra expectativas de presupuesto antes de invertir tiempo en cotizaciones formales.",
+          rangeLabel: "Dimensión / Alcance estimado (m² o unidades)",
+          min: 1, max: 20, step: 1, value: 4,
+          formatRange: v => `${v} ${v == 1 ? 'unidad / m²' : 'unidades / m²'}`,
+          optLabel: "Tipo de trabajo",
+          options: [
+            { label: "Mantenimiento ($1,450 c/u)", unit: 1450 },
+            { label: "Estructura Ligera ($1,900/m²)", unit: 1900 },
+            { label: "Proyecto Reforzado ($2,850/m²)", unit: 2850 }
+          ],
+          compute: (val, opt) => {
+            const total = val * opt.unit;
+            return {
+              kicker: "Presupuesto preliminar aproximado",
+              big: `$${total.toLocaleString('es-MX')} MXN`,
+              desc: `Cálculo base para ${val} en modalidad "${opt.label}". El precio final se confirma al validar medidas o modelo exacto.`,
+              waText: `Hola, usé el estimador para ${val} en "${opt.label}" (ref. $${total.toLocaleString('es-MX')} MXN) y quisiera confirmar disponibilidad.`
+            };
+          }
+        },
+        formTitle: "Solicitar cita o pre-cotización",
+        formDesc: "Recibe todos los datos técnicos ordenados para cotizar rápido en tus ratos libres.",
+        fields: [
+          { id: "nombre", label: "Tu nombre", type: "text", placeholder: "Ej. Roberto Díaz" },
+          { id: "equipo", label: "Vehículo, equipo o proyecto", type: "text", placeholder: "Ej. Camioneta 2019 / Portón 4x2.5m" },
+          { id: "tipo", label: "Tipo de atención", type: "select", options: ["Mantenimiento preventivo", "Reparación / Diagnóstico", "Fabricación a medida"] },
+          { id: "cuando", label: "¿Cuándo deseas atención?", type: "select", options: ["Lo antes posible", "Esta semana", "Solo cotizando"] }
+        ],
+        faqs: [
+          { q: "¿Tengo que contestar WhatsApp mientras estoy en el taller?", a: "No. El sistema atiende, pide modelo o medidas y deja todo anotado en tu hoja de órdenes para que tú solo revises y confirmes." },
+          { q: "¿Entregan presupuesto antes de realizar cualquier trabajo?", a: "Sí, todo trabajo se autoriza por escrito con precio claro y tiempo estimado antes de iniciar." },
+          { q: "¿Se puede cobrar anticipo para proyectos a medida?", a: "Sí, el asistente explica desde el inicio la política de 50% de anticipo para compra de material." }
         ]
       }
     };
 
     let state = {
       giro: CONFIG.defaultGiro,
-      filter: "Todos",
+      theme: "emerald",
+      filter: "Todas",
       customName: "",
-      customCity: "Tepatitlán de Morelos, Jal.",
+      customCity: "",
+      activeFlow: 0,
+      calcOptIdx: 0,
+      tickerIdx: 0,
       leads: []
     };
 
-    function getActiveName() {
+    let tickerInterval = null;
+
+    function getBizName() {
       return state.customName.trim() || GIROS[state.giro].defaultName;
     }
 
     function getInitials(name) {
-      const words = name.trim().split(/\s+/).filter(Boolean);
-      if (!words.length) return "ZN";
-      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-      return (words[0][0] + words[1][0]).toUpperCase();
+      const w = name.trim().split(/\s+/).filter(Boolean);
+      if (!w.length) return "ZN";
+      if (w.length === 1) return w[0].slice(0, 2).toUpperCase();
+      return (w[0][0] + w[1][0]).toUpperCase();
+    }
+
+    function setTheme(themeKey) {
+      if (!THEMES[themeKey]) themeKey = "emerald";
+      state.theme = themeKey;
+      const t = THEMES[themeKey];
+      const root = document.documentElement.style;
+      root.setProperty("--accent", t.accent);
+      root.setProperty("--accent-dark", t.dark);
+      root.setProperty("--accent-ink", t.ink);
+      root.setProperty("--accent-glow", t.glow);
+      root.setProperty("--accent-soft", t.soft);
+      document.querySelectorAll(".cdot").forEach(c => c.classList.toggle("active", c.dataset.theme === themeKey));
     }
 
     function setGiro(giroKey) {
@@ -1456,72 +1536,96 @@
       state.giro = giroKey;
       const g = GIROS[giroKey];
       state.filter = g.filters[0];
+      state.calcOptIdx = 0;
+      state.tickerIdx = 0;
       state.leads = g.initialLeads.map(x => ({ ...x }));
+      document.getElementById("catSearch").value = "";
 
-      document.querySelectorAll(".zb-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.giro === giroKey);
-      });
-
+      document.querySelectorAll(".zb-tab").forEach(b => b.classList.toggle("active", b.dataset.giro === giroKey));
       renderAll();
+      startTicker();
+    }
+
+    function startTicker() {
+      if (tickerInterval) clearInterval(tickerInterval);
+      const g = GIROS[state.giro];
+      const el = document.getElementById("hpTickerText");
+      const box = document.getElementById("hpTicker");
+      el.textContent = g.tickerEvents[0];
+      tickerInterval = setInterval(() => {
+        state.tickerIdx = (state.tickerIdx + 1) % g.tickerEvents.length;
+        box.style.opacity = "0.4";
+        setTimeout(() => {
+          el.textContent = g.tickerEvents[state.tickerIdx];
+          box.style.opacity = "1";
+        }, 220);
+      }, 4200);
     }
 
     function renderAll() {
       const g = GIROS[state.giro];
-      const bizName = getActiveName();
-      const initials = getInitials(bizName);
+      const biz = getBizName();
+      const city = state.customCity.trim();
 
-      document.title = `${bizName} — Demo Interactiva | Zenith Automatización`;
-      document.getElementById("brandInitials").textContent = initials;
-      document.getElementById("brandTitle").textContent = bizName;
+      document.title = `${biz} — Demo Interactiva | Zenith Automatización`;
+      document.getElementById("brandInitials").textContent = getInitials(biz);
+      document.getElementById("brandTitle").textContent = biz;
       document.getElementById("brandSub").textContent = g.sub;
-      document.getElementById("footBrand").textContent = bizName;
-      document.getElementById("footCity").textContent = state.customCity;
+      document.getElementById("footBrand").textContent = biz;
+      document.getElementById("footCity").textContent = city || "Atención Comercial Automatizada 24/7";
 
-      document.getElementById("heroPill").textContent = `${state.customCity} · ${g.pill}`;
+      document.getElementById("heroPill").textContent = city ? `${city} · ${g.pill}` : g.pill;
       document.getElementById("heroTitle").textContent = g.heroTitle;
       document.getElementById("heroSub").textContent = g.heroSub;
-      document.getElementById("hcFeedText").textContent = g.hcFeed;
+      document.getElementById("hpBase").textContent = g.hpBase;
 
       document.getElementById("catTitle").textContent = g.catTitle;
       document.getElementById("catSub").textContent = g.catSub;
-
-      // Filters
-      const pillsEl = document.getElementById("filterPills");
-      pillsEl.innerHTML = g.filters.map(f =>
+      document.getElementById("filterPills").innerHTML = g.filters.map(f =>
         `<button class="fpill ${state.filter === f ? 'active' : ''}" onclick="setFilter('${f}')">${f}</button>`
       ).join("");
 
       renderCards();
+      renderFlow();
       renderSimulator();
+      renderCalc();
       renderForm();
+      renderFAQ();
     }
 
     function setFilter(f) {
       state.filter = f;
-      renderAll();
+      document.querySelectorAll(".fpill").forEach(p => p.classList.toggle("active", p.textContent === f));
+      renderCards();
     }
 
     function renderCards() {
       const g = GIROS[state.giro];
-      const bizName = getActiveName();
-      const filtered = (state.filter === g.filters[0])
-        ? g.items
-        : g.items.filter(item => item.cat === state.filter);
+      const biz = getBizName();
+      const q = (document.getElementById("catSearch").value || "").trim().toLowerCase();
+
+      const filtered = g.items.filter(item => {
+        const matchCat = state.filter === g.filters[0] || item.cat === state.filter;
+        const matchText = !q || (item.title + " " + item.loc + " " + item.specs.join(" ")).toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
       const grid = document.getElementById("cardsGrid");
-      grid.innerHTML = filtered.map(item => {
-        const msg = encodeURIComponent(`Hola ${bizName}, vi "${item.title}" (${item.price}) en su vitrina web y me gustaría recibir informes.`);
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; border:1px dashed #cbd5e1; border-radius:14px; padding:26px; text-align:center; color:#64748b; font-size:14px;">No hay opciones que coincidan con "${q}". Prueba otra palabra o categoría.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const realIdx = g.items.indexOf(item);
+        const msg = encodeURIComponent(`Hola ${biz}, vi "${item.title}" (${item.price}) en su vitrina web y me gustaría recibir informes.`);
         return `
           <article class="card">
             <div class="card-visual">
               ${makeCardSVG(g.art, item.palette)}
               <div class="card-visual-overlay"></div>
-              <div class="card-visual-top">
-                <span class="tag-chip ${item.badgeCls}">${item.badge}</span>
-              </div>
-              <div class="card-visual-bottom">
-                <div class="card-price">${item.price}</div>
-              </div>
+              <div class="cv-top"><span class="tag-chip ${item.badgeCls}">${item.badge}</span></div>
+              <div class="cv-bottom"><div class="card-price">${item.price}</div></div>
             </div>
             <div class="card-body">
               <div>
@@ -1529,21 +1633,66 @@
                 <div class="card-loc">${item.loc}</div>
                 <div class="specs">${item.specs.map(s => `<span class="spec">${s}</span>`).join("")}</div>
               </div>
-              <a class="card-cta" target="_blank" href="https://wa.me/${CONFIG.whatsappNumber}?text=${msg}">Pedir informes por WhatsApp →</a>
+              <div class="card-actions">
+                <button class="card-btn-sec" onclick="openItemModal(${realIdx})">Ver ficha</button>
+                <a class="card-btn-wa" target="_blank" href="https://wa.me/${CONFIG.whatsappNumber}?text=${msg}">WhatsApp →</a>
+              </div>
             </div>
           </article>
         `;
       }).join("");
     }
 
+    function openItemModal(idx) {
+      const g = GIROS[state.giro];
+      const item = g.items[idx];
+      const biz = getBizName();
+      if (!item) return;
+      document.getElementById("modalBadge").textContent = item.badge;
+      document.getElementById("modalBadge").className = `tag-chip ${item.badgeCls}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalPrice").textContent = item.price;
+      document.getElementById("modalLoc").textContent = item.loc;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalSpecs").innerHTML = item.specs.map(s => `<span class="spec">${s}</span>`).join("");
+      const msg = encodeURIComponent(`Hola ${biz}, revisé la ficha completa de "${item.title}" (${item.price}) y me interesa recibir más detalles.`);
+      document.getElementById("modalWa").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+      document.getElementById("itemModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("itemModal").classList.remove("open");
+    }
+
+    function renderFlow() {
+      document.getElementById("flowGrid").innerHTML = FLOW_STEPS.map((st, i) => `
+        <button class="flow-node ${state.activeFlow === i ? 'active' : ''}" onclick="setFlow(${i})">
+          <div class="fn-num">${st.num}</div>
+          <div class="fn-title">${st.title}</div>
+          <div class="fn-short">${st.short}</div>
+        </button>
+      `).join("");
+      const cur = FLOW_STEPS[state.activeFlow];
+      document.getElementById("flowDetailBox").innerHTML = `
+        <div>
+          <h4>${cur.detailTitle}</h4>
+          <p>${cur.detailText}</p>
+        </div>
+        <span class="flow-tag">${cur.tag}</span>
+      `;
+    }
+
+    function setFlow(i) {
+      state.activeFlow = i;
+      renderFlow();
+    }
+
     function renderSimulator() {
       const g = GIROS[state.giro];
-      const bizName = getActiveName();
-      document.getElementById("waAvatar").textContent = getInitials(bizName);
-      document.getElementById("waName").textContent = `Asistente IA · ${bizName}`;
+      const biz = getBizName();
+      document.getElementById("waAvatar").textContent = getInitials(biz);
+      document.getElementById("waName").textContent = `Asistente IA · ${biz}`;
       document.getElementById("dbTitle").textContent = g.dbTitle;
-
-      // DB table
       document.getElementById("dbHead").innerHTML = `<tr>${g.dbCols.map(c => `<th>${c}</th>`).join("")}</tr>`;
       document.getElementById("dbBody").innerHTML = g.dbRows.map(r => `
         <tr id="dbrow_${r.id}">
@@ -1553,18 +1702,13 @@
           <td><span class="st-pill ${r.statusCls}">${r.cells[3]}</span></td>
         </tr>
       `).join("");
-
-      // Leads log
       renderLeadsLog();
-
-      // Prompts
       document.getElementById("promptBtns").innerHTML = g.scenarios.map((s, idx) => `
         <button class="prompt-btn" onclick="runScenario(${idx})">
           <span>${s.btn}</span>
           <span class="go">Probar →</span>
         </button>
       `).join("");
-
       resetChat();
     }
 
@@ -1580,55 +1724,127 @@
     }
 
     function getTimeNow() {
-      const d = new Date();
-      return d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+      return new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
     }
 
     function resetChat() {
       const g = GIROS[state.giro];
-      const bizName = getActiveName();
-      const box = document.getElementById("waMessages");
-      box.innerHTML = `
+      const biz = getBizName();
+      document.getElementById("waMessages").innerHTML = `
         <div class="bubble bubble-out">
-          ${g.welcomeMsg.replace("{NEGOCIO}", `<strong>${bizName}</strong>`)}
+          ${g.welcomeMsg.replace("{NEGOCIO}", `<strong>${biz}</strong>`)}
           <span class="bubble-time">${getTimeNow()} ✓✓</span>
         </div>
       `;
     }
 
-    function runScenario(idx) {
-      const g = GIROS[state.giro];
-      const sc = g.scenarios[idx];
+    function appendChatExchange(userMsg, aiMsg, rowId, logDesc, logSt) {
       const box = document.getElementById("waMessages");
       const statusEl = document.getElementById("waStatus");
-
-      // Incoming user message
       const inDiv = document.createElement("div");
       inDiv.className = "bubble bubble-in";
-      inDiv.innerHTML = `${sc.userMsg}<span class="bubble-time">${getTimeNow()}</span>`;
+      inDiv.innerHTML = `${userMsg}<span class="bubble-time">${getTimeNow()}</span>`;
       box.appendChild(inDiv);
       box.scrollTop = box.scrollHeight;
 
-      // Thinking state + flash sheet row
-      statusEl.textContent = "● Consultando Google Sheets en vivo...";
-      const row = document.getElementById(`dbrow_${sc.rowId}`);
-      if (row) {
-        row.classList.add("flash");
-        setTimeout(() => row.classList.remove("flash"), 1600);
+      statusEl.textContent = "● Consultando base de datos en vivo...";
+      if (rowId) {
+        const row = document.getElementById(`dbrow_${rowId}`);
+        if (row) {
+          row.classList.add("flash");
+          setTimeout(() => row.classList.remove("flash"), 1600);
+        }
       }
 
       setTimeout(() => {
         statusEl.textContent = "● En línea · Respuesta automática";
         const outDiv = document.createElement("div");
         outDiv.className = "bubble bubble-out";
-        outDiv.innerHTML = `${sc.aiMsg}<span class="bubble-time">${getTimeNow()} ✓✓</span>`;
+        outDiv.innerHTML = `${aiMsg}<span class="bubble-time">${getTimeNow()} ✓✓</span>`;
         box.appendChild(outDiv);
         box.scrollTop = box.scrollHeight;
 
-        state.leads.unshift({ time: getTimeNow(), desc: sc.logDesc, st: sc.logSt });
+        state.leads.unshift({ time: getTimeNow(), desc: logDesc, st: logSt });
         if (state.leads.length > 5) state.leads.pop();
         renderLeadsLog(true);
-      }, 650);
+      }, 620);
+    }
+
+    function runScenario(idx) {
+      const sc = GIROS[state.giro].scenarios[idx];
+      appendChatExchange(sc.userMsg, sc.aiMsg, sc.rowId, sc.logDesc, sc.logSt);
+    }
+
+    function handleCustomChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("waUserInput");
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = "";
+
+      const txt = raw.toLowerCase();
+      const g = GIROS[state.giro];
+      const biz = getBizName();
+
+      let reply = "";
+      let rowId = "r2";
+      let logSt = "Atendido IA";
+
+      if (txt.includes("agotad") || txt.includes("no hay") || txt.includes("ocupad") || txt.includes("vendid") || txt.includes("sin stock")) {
+        const sc = g.scenarios[0];
+        reply = `Cuando algo no está disponible, nunca invento: reviso la hoja en vivo y te ofrezco de inmediato una opción disponible como <strong>${g.dbRows[1].cells[0]}</strong> (${g.dbRows[1].cells[2]}), o te registro en lista de espera con alerta al dueño.`;
+        rowId = "r1";
+        logSt = "Alternativa IA";
+      } else if (txt.includes("precio") || txt.includes("cuanto") || txt.includes("cuánto") || txt.includes("costo") || txt.includes("cotiz")) {
+        reply = `Claro, en <strong>${biz}</strong> manejamos tarifas actualizadas en vivo. Por ejemplo: <strong>${g.dbRows[1].cells[0]}</strong> en <strong>${g.dbRows[1].cells[2]}</strong> y <strong>${g.dbRows[2].cells[0]}</strong> en <strong>${g.dbRows[2].cells[2]}</strong>. ¿Te gustaría apartar o agendar?`;
+        rowId = "r2";
+        logSt = "Cotizado";
+      } else if (txt.includes("cita") || txt.includes("agend") || txt.includes("apart") || txt.includes("mañana") || txt.includes("horario")) {
+        reply = `¡Perfecto! Revisé el calendario de <strong>${biz}</strong> y tengo espacio disponible mañana. Te pre-agendo el bloque y le envío notificación automática al equipo. ¿Me confirmas tu nombre?`;
+        rowId = "r2";
+        logSt = "Pre-agendado";
+      } else {
+        reply = `Recibido en <strong>${biz}</strong>. Consulté nuestra hoja en vivo y ya dejé registrada tu consulta ("${raw.slice(0, 40)}") para darte atención puntual o mostrarte nuestras opciones disponibles (${g.dbRows[1].cells[0]} · ${g.dbRows[1].cells[2]}). ¿Deseas agendar o cotizar alguna opción?`;
+        rowId = "r2";
+      }
+
+      const safeUser = raw.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      appendChatExchange(safeUser, reply, rowId, `Chat: "${safeUser.slice(0, 26)}"`, logSt);
+    }
+
+    function renderCalc() {
+      const c = GIROS[state.giro].calc;
+      document.getElementById("calcTitle").textContent = c.title;
+      document.getElementById("calcSub").textContent = c.sub;
+      document.getElementById("rangeLabel").textContent = c.rangeLabel;
+      document.getElementById("optLabel").textContent = c.optLabel;
+
+      const rng = document.getElementById("calcRange");
+      rng.min = c.min; rng.max = c.max; rng.step = c.step; rng.value = c.value;
+
+      document.getElementById("calcOptions").innerHTML = c.options.map((o, i) => `
+        <button type="button" class="calc-opt ${state.calcOptIdx === i ? 'active' : ''}" onclick="setCalcOpt(${i})">${o.label}</button>
+      `).join("");
+
+      updateCalc();
+    }
+
+    function setCalcOpt(idx) {
+      state.calcOptIdx = idx;
+      document.querySelectorAll(".calc-opt").forEach((b, i) => b.classList.toggle("active", i === idx));
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const c = GIROS[state.giro].calc;
+      const val = Number(document.getElementById("calcRange").value);
+      const opt = c.options[state.calcOptIdx] || c.options[0];
+      document.getElementById("rangeValDisplay").textContent = c.formatRange(val);
+      const res = c.compute(val, opt);
+      document.getElementById("calcResKicker").textContent = res.kicker;
+      document.getElementById("calcResVal").textContent = res.big;
+      document.getElementById("calcResDesc").textContent = res.desc;
+      document.getElementById("calcWaBtn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(res.waText)}`;
     }
 
     function renderForm() {
@@ -1656,68 +1872,85 @@
     function handleLeadSubmit(e) {
       e.preventDefault();
       const g = GIROS[state.giro];
-      const bizName = getActiveName();
-      const values = {};
-      const lines = [`Hola ${bizName}, dejo mi solicitud desde la vitrina web:`];
+      const biz = getBizName();
+      const vals = [];
+      const lines = [`Hola ${biz}, dejo mi solicitud desde la vitrina web:`];
       g.fields.forEach(f => {
-        const val = document.getElementById(`f_${f.id}`).value;
-        values[f.id] = val;
-        lines.push(`• ${f.label}: ${val}`);
+        const v = document.getElementById(`f_${f.id}`).value;
+        vals.push(v);
+        lines.push(`• ${f.label}: ${v}`);
       });
 
-      // Registrar en la tabla en vivo para que el cliente vea la automatización funcionando
-      const firstVal = Object.values(values)[0] || "Cliente";
-      const secondVal = Object.values(values)[1] || "Solicitud";
-      state.leads.unshift({ time: getTimeNow(), desc: `${firstVal} · ${secondVal}`, st: "Nuevo (Web)" });
+      state.leads.unshift({ time: getTimeNow(), desc: `${vals[0] || 'Cliente'} · ${vals[1] || 'Solicitud'}`, st: "Nuevo (Web)" });
       if (state.leads.length > 5) state.leads.pop();
       renderLeadsLog(true);
 
       const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
       const toast = document.getElementById("formToast");
-      toast.innerHTML = `✓ Registrado en la tabla de control en vivo (arriba). <a href="${waUrl}" target="_blank" style="color:#047857; font-weight:800; text-decoration:underline; margin-left:6px;">Abrir WhatsApp ahora →</a>`;
+      toast.innerHTML = `✓ Registrado en la tabla de control en vivo (Módulo 3). <a href="${waUrl}" target="_blank" style="color:#047857; font-weight:800; text-decoration:underline; margin-left:6px;">Abrir WhatsApp ahora →</a>`;
       toast.style.display = "block";
       window.open(waUrl, "_blank");
     }
 
-    // Personalizador de enlaces para clientes
+    function renderFAQ() {
+      const faqs = GIROS[state.giro].faqs;
+      document.getElementById("faqList").innerHTML = faqs.map((f, i) => `
+        <div class="faq-item ${i === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            ${f.q} <span>+</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join("");
+    }
+
+    // Personalizador sin código
     function togglePersonalizer() {
-      document.getElementById("personalizerBox").classList.toggle("open");
+      document.getElementById("persPanel").classList.toggle("open");
     }
-    function applyCustomName() {
+    function applyCustom() {
       state.customName = document.getElementById("customNameInput").value;
-      state.customCity = document.getElementById("customCityInput").value.trim() || "Tepatitlán de Morelos, Jal.";
+      state.customCity = document.getElementById("customCityInput").value;
       renderAll();
     }
-    function resetCustomName() {
-      document.getElementById("customNameInput").value = "";
-      document.getElementById("customCityInput").value = "Tepatitlán de Morelos, Jal.";
+    function resetCustom() {
       state.customName = "";
-      state.customCity = "Tepatitlán de Morelos, Jal.";
+      state.customCity = "";
+      document.getElementById("customNameInput").value = "";
+      document.getElementById("customCityInput").value = "";
+      setTheme("emerald");
       renderAll();
     }
-    function copyClientLink() {
+    function buildClientUrl() {
       const base = window.location.origin + window.location.pathname;
       const p = new URLSearchParams();
       p.set("giro", state.giro);
       if (state.customName.trim()) p.set("negocio", state.customName.trim());
       if (state.customCity.trim()) p.set("ciudad", state.customCity.trim());
+      if (state.theme !== "emerald") p.set("color", state.theme);
       p.set("vista", "cliente");
-      const fullUrl = `${base}?${p.toString()}`;
-      navigator.clipboard.writeText(fullUrl).then(() => {
-        const fb = document.getElementById("copyFeedback");
-        fb.style.display = "inline";
-        setTimeout(() => fb.style.display = "none", 2600);
+      return `${base}?${p.toString()}`;
+    }
+    function copyClientLink() {
+      const url = buildClientUrl();
+      navigator.clipboard.writeText(url).then(() => {
+        const el = document.getElementById("copyOk");
+        el.style.display = "inline";
+        setTimeout(() => el.style.display = "none", 3200);
       }).catch(() => {
-        prompt("Copia este enlace personalizado para tu cliente:", fullUrl);
+        prompt("Copia este enlace limpio para enviarlo al cliente:", url);
       });
     }
+    function previewClientMode() {
+      window.open(buildClientUrl(), "_blank");
+    }
 
-    // Inicialización desde parámetros URL (?giro=tienda&negocio=Mi+Negocio&vista=cliente)
     (function init() {
       const params = new URLSearchParams(window.location.search);
       const giroParam = params.get("giro") || params.get("modo");
       const negParam = params.get("negocio");
       const cityParam = params.get("ciudad");
+      const colorParam = params.get("color");
       const vistaParam = params.get("vista");
 
       if (negParam) {
@@ -1728,6 +1961,11 @@
         state.customCity = cityParam;
         document.getElementById("customCityInput").value = cityParam;
       }
+      if (colorParam && THEMES[colorParam]) {
+        setTheme(colorParam);
+      } else {
+        setTheme("emerald");
+      }
       if (vistaParam === "cliente") {
         document.getElementById("zenithBar").classList.add("hidden");
       }
@@ -1736,3 +1974,4 @@
   </script>
 </body>
 </html>
+Mostrando index.html.
