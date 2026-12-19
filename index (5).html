@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muestra Vitrina Web — Zenith Automatización</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0b1220;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .demo-ribbon {
+      background: #0b1220;
+      color: #e2e8f0;
+      font-size: 12px;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .demo-ribbon strong { color: #34d399; }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+      color: var(--primary);
+    }
+    .brand span { color: var(--accent-dark); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+    .hero {
+      padding: 34px 0 26px;
+    }
+    .pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+    .btn-primary:hover { background: #34d399; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+    .section {
+      padding: 22px 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      letter-spacing: -0.3px;
+    }
+    .section-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-thumb {
+      height: 148px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      align-self: flex-start;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card-price {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .card-body {
+      padding: 14px;
+    }
+    .card-body h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .card-loc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .spec {
+      font-size: 11.5px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .card-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .filter-box {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .form-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .helper {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 32px;
+      background: #0b1220;
+      color: #94a3b8;
+      padding: 20px 0;
+      font-size: 13px;
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer strong { color: #34d399; }
+    footer a { color: #34d399; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior de muestra (al entregar al cliente real, se elimina este div) -->
+  <div class="demo-ribbon">
+    <div>Muestra interactiva creada por <strong>Zenith Automatización</strong> · Cambia de giro en 1 clic:</div>
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnInmo" onclick="setMode('inmobiliaria')">Inmobiliaria</button>
+      <button class="mode-btn" id="btnEv" onclick="setMode('eventos')">Terraza / Eventos</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" id="brandName">ALTOS <span>INMOBILIARIA</span></div>
+      <a class="nav-cta" href="#filtro">Cotizar / Filtrar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill" id="heroPill">Tepatitlán de Morelos, Jalisco · Atención rápida</div>
+      <h1 id="heroTitle">Propiedades disponibles en Tepatitlán, sin esperas ni mensajes perdidos</h1>
+      <p id="heroSub">Consulta opciones actualizadas desde tu celular y déjanos tus criterios en 30 segundos para enviarte opciones exactas directo a tu WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#filtro">Dejar mis criterios (30 seg)</a>
+        <a class="btn btn-outline" href="#catalogo">Ver catálogo destacado</a>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="section-head">
+        <h2 id="catTitle">Propiedades destacadas</h2>
+        <span id="catSub">Toca cualquier opción para pedir informes directo por WhatsApp</span>
+      </div>
+      <div class="grid" id="cardsGrid"></div>
+    </section>
+
+    <section class="section" id="filtro">
+      <div class="filter-box">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2 id="formTitle">Filtro automático de prospectos</h2>
+          <span>Llega ordenado a WhatsApp y Google Sheets</span>
+        </div>
+        <p style="font-size: 13.5px; color: var(--muted);" id="formDesc">Completa estos 4 datos y tu solicitud entra lista para cotizar sin perder tiempo en ida y vuelta.</p>
+
+        <form id="leadForm" onsubmit="handleLeadSubmit(event)">
+          <div class="form-grid" id="formFields"></div>
+          <div class="form-footer">
+            <span class="helper" id="formHelper">Los datos se envían prellenados a WhatsApp (y a Google Sheets si conectas Tally).</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">Enviar solicitud por WhatsApp →</button>
+              <a id="tallyBtn" class="btn btn-outline" href="#" target="_blank" style="display:none;">Abrir formulario Tally</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div><strong id="footBrand">Altos Inmobiliaria (Muestra)</strong> · Tepatitlán de Morelos, Jal.</div>
+      <div>Tecnología por <a href="https://zenithautomatizacion.vercel.app/" target="_blank">Zenith Automatización</a> · WA 378 102 8734</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN RÁPIDA (Edita solo esto para personalizar)
+    // =========================================================
+    const CONFIG = {
+      whatsappNumber: "523781028734", // Cambia al número del cliente (con 52)
+      tallyUrl: "", // Opcional: pega aquí el link de Tally (ej: "https://tally.so/r/xxxxx")
+      defaultMode: "inmobiliaria", // "inmobiliaria" o "eventos"
+    };
+
+    const PRESETS = {
+      inmobiliaria: {
+        brandHTML: 'ALTOS <span>INMOBILIARIA</span>',
+        footBrand: 'Altos Inmobiliaria (Muestra)',
+        pill: 'Tepatitlán de Morelos, Jalisco · Compra y Renta',
+        heroTitle: 'Encuentra tu propiedad en Tepatitlán sin esperar horas por respuesta',
+        heroSub: 'Explora opciones disponibles desde tu celular o llena el filtro de 30 segundos para recibir propiedades acordes a tu zona y presupuesto.',
+        catTitle: 'Propiedades destacadas',
+        catSub: 'Actualizable desde Google Sheets · Botón directo a WhatsApp',
+        formTitle: '¿Qué propiedad estás buscando?',
+        formDesc: 'Indícanos operación, zona y presupuesto para asignarte un asesor con opciones reales.',
+        items: [
+          { tag: 'Venta', price: '$3,450,000 MXN', title: 'Casa Residencial en Fracc. Bosques', loc: 'Zona Norte, Tepatitlán', specs: ['3 Recámaras', '2.5 Baños', '160 m²', 'Cochera 2 autos'] },
+          { tag: 'Venta', price: '$2,180,000 MXN', title: 'Casa Moderna en Las Aguilillas', loc: 'Las Aguilillas, Tepatitlán', specs: ['3 Recámaras', '2 Baños', '128 m²', 'Lista para escriturar'] },
+          { tag: 'Renta', price: '$14,500 / mes', title: 'Local Comercial en Avenida Principal', loc: 'Zona Centro, Tepatitlán', specs: ['85 m²', 'Medio baño', 'Estacionamiento', 'Alto flujo'] },
+        ],
+        fields: [
+          { id: 'nombre', label: 'Tu nombre', type: 'text', placeholder: 'Ej. Carlos Méndez' },
+          { id: 'operacion', label: 'Operación', type: 'select', options: ['Compra', 'Renta', 'Inversión / Terreno'] },
+          { id: 'zona', label: 'Zona o colonia de interés', type: 'text', placeholder: 'Ej. Centro, Providencia, Norte' },
+          { id: 'presupuesto', label: 'Presupuesto aproximado', type: 'select', options: ['Menos de $1.5M', '$1.5M – $3M', '$3M – $5M', 'Más de $5M', 'Renta mensual'] },
+        ]
+      },
+      eventos: {
+        brandHTML: 'TERRAZA <span>LOS ALTOS</span>',
+        footBrand: 'Terraza Los Altos (Muestra)',
+        pill: 'Tepatitlán de Morelos, Jalisco · Eventos y Fiestas',
+        heroTitle: 'Cotiza tu fecha y espacio en 30 segundos desde tu celular',
+        heroSub: 'Revisa capacidad, servicios incluidos y envíanos tu fecha tentativa y número de invitados para confirmar disponibilidad de inmediato.',
+        catTitle: 'Espacios y paquetes disponibles',
+        catSub: 'Fotos, capacidad y cotización directa a WhatsApp',
+        formTitle: 'Verifica disponibilidad de fecha',
+        formDesc: 'Déjanos tipo de evento, fecha tentativa e invitados para enviarte cotización exacta.',
+        items: [
+          { tag: 'Hasta 120 personas', price: 'Desde $9,500 MXN', title: 'Terraza Jardín Principal', loc: 'Salida a Yahualica, Tepatitlán', specs: ['Área techada', 'Cocina equipada', 'Estacionamiento', '6 horas'] },
+          { tag: 'Hasta 250 personas', price: 'Desde $18,000 MXN', title: 'Salón Hacienda Los Altos', loc: 'Zona Periférico, Tepatitlán', specs: ['Mobiliario incluido', 'Audio básico', 'Pista de baile', '8 horas'] },
+          { tag: 'Paquete Todo Incluido', price: 'Desde $28,500 MXN', title: 'Evento Completo (Salón + Banquete)', loc: 'Tepatitlán de Morelos', specs: ['Meseros', 'Mantelería', 'Iluminación', 'Coordinación'] },
+        ],
+        fields: [
+          { id: 'nombre', label: 'Tu nombre', type: 'text', placeholder: 'Ej. Andrea Gómez' },
+          { id: 'evento', label: 'Tipo de evento', type: 'select', options: ['Boda / XV Años', 'Cumpleaños / Familiar', 'Bautizo / Primera Comunión', 'Evento Empresarial'] },
+          { id: 'fecha', label: 'Fecha tentativa', type: 'date', placeholder: '' },
+          { id: 'invitados', label: 'Número aprox. de invitados', type: 'select', options: ['Menos de 80', '80 a 150', '150 a 250', 'Más de 250'] },
+        ]
+      }
+    };
+
+    let currentMode = CONFIG.defaultMode;
+
+    function setMode(mode) {
+      currentMode = mode;
+      const p = PRESETS[mode];
+      document.getElementById('btnInmo').classList.toggle('active', mode === 'inmobiliaria');
+      document.getElementById('btnEv').classList.toggle('active', mode === 'eventos');
+      document.getElementById('brandName').innerHTML = p.brandHTML;
+      document.getElementById('footBrand').textContent = p.footBrand;
+      document.getElementById('heroPill').textContent = p.pill;
+      document.getElementById('heroTitle').textContent = p.heroTitle;
+      document.getElementById('heroSub').textContent = p.heroSub;
+      document.getElementById('catTitle').textContent = p.catTitle;
+      document.getElementById('catSub').textContent = p.catSub;
+      document.getElementById('formTitle').textContent = p.formTitle;
+      document.getElementById('formDesc').textContent = p.formDesc;
+
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = p.items.map(item => {
+        const msg = encodeURIComponent(`Hola, vi "${item.title}" (${item.price}) en su vitrina web y me gustaría recibir informes.`);
+        return `
+          <article class="card">
+            <div class="card-thumb">
+              <span class="badge">${item.tag}</span>
+              <div class="card-price">${item.price}</div>
+            </div>
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <div class="card-loc">${item.loc}</div>
+              <div class="specs">${item.specs.map(s => `<span class="spec">${s}</span>`).join('')}</div>
+              <a class="card-btn" target="_blank" href="https://wa.me/${CONFIG.whatsappNumber}?text=${msg}">Pedir informes por WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const fieldsEl = document.getElementById('formFields');
+      fieldsEl.innerHTML = p.fields.map(f => {
+        if (f.type === 'select') {
+          return `<div><label for="${f.id}">${f.label}</label><select id="${f.id}" required>${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+        }
+        return `<div><label for="${f.id}">${f.label}</label><input id="${f.id}" type="${f.type}" placeholder="${f.placeholder}" required /></div>`;
+      }).join('');
+
+      const tallyBtn = document.getElementById('tallyBtn');
+      if (CONFIG.tallyUrl) {
+        tallyBtn.href = CONFIG.tallyUrl;
+        tallyBtn.style.display = 'inline-flex';
+      } else {
+        tallyBtn.style.display = 'none';
+      }
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const p = PRESETS[currentMode];
+      const lines = [`Hola, dejo mi solicitud desde la vitrina web (${p.footBrand}):`];
+      p.fields.forEach(f => {
+        const val = document.getElementById(f.id).value;
+        lines.push(`• ${f.label}: ${val}`);
+      });
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
+    }
+
+    // Permite abrir directo en modo eventos usando ?modo=eventos en la URL
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('modo') === 'eventos') {
+      setMode('eventos');
+    } else {
+      setMode(CONFIG.defaultMode);
+    }
+  </script>
+</body>
+</html>
